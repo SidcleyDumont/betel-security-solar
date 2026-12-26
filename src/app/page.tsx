@@ -187,7 +187,7 @@ export default function Pagina() {
             </dl>
           </div>
           <div className="mt-10 border-t border-tinta/15 pt-6 text-sm text-ardosia">
-            <p className="max-w-[90ch]">A vista aérea do terreno e as imagens de soluções são ilustrativas e não mostram obras da Betel. O filme de abertura e os vídeos de execução e de projetos são reais.</p>
+            <p className="max-w-[90ch]">As vistas aéreas dos painéis e do terreno e as imagens de soluções são ilustrativas e não mostram obras da Betel. O filme de abertura e os vídeos de execução e de projetos são reais.</p>
             <p className="mt-1">© {new Date().getFullYear()} {empresa.nome}</p>
           </div>
         </div>
