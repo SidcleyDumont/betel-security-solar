@@ -7,21 +7,14 @@ export const scriptVinheta = `(function(){
 var d=document.documentElement,c=document.getElementById("vinheta"),v=c&&c.querySelector("video"),fim=false,timer;
 if(d.dataset.entrada!=="sim")return;
 var gestos=["wheel","touchmove","keydown","pointerdown"];
-function alinhar(){
-  var m=document.querySelector(".marca"),l=m&&m.firstElementChild,f=m&&m.parentElement;if(!l)return;
-  var w=c.clientWidth,h=c.clientHeight,H=v.dataset.pe?Math.max(h,w*16/9):Math.max(h,w*9/16),k=H*(v.dataset.pe?.7:.86)/611;
-  d.style.setProperty("--grande",394*k/l.offsetHeight);
-  d.style.setProperty("--px",w/2-2*k-(f.offsetLeft+m.offsetLeft+m.offsetWidth/2)+"px");
-  d.style.setProperty("--py",h/2+2*k-m.offsetHeight/2+"px");
-}
 function seguir(){
   if(fim)return;fim=true;clearTimeout(timer);
-  if(c){alinhar();d.dataset.vinheta="fim";delete d.dataset.espera;setTimeout(function(){v.pause();v.removeAttribute("src");v.load()},600)}
+  if(c){d.dataset.vinheta="fim";delete d.dataset.espera;setTimeout(function(){v.pause();v.removeAttribute("src");v.load()},600)}
 }
 function parada(){if(fim||!c)return;clearTimeout(timer);c.dataset.parada="sim";timer=setTimeout(seguir,1200)}
 function adiantar(){
   gestos.forEach(function(g){removeEventListener(g,adiantar)});seguir();
-  requestAnimationFrame(function(){document.getAnimations().forEach(function(a){if(/^(marca-|campo-|menu-|subir|chegar)/.test(a.animationName||""))a.updatePlaybackRate(3.5)})});
+  requestAnimationFrame(function(){document.getAnimations().forEach(function(a){if(/^(menu-|subir|chegar)/.test(a.animationName||""))a.updatePlaybackRate(3.5)})});
 }
 gestos.forEach(function(g){addEventListener(g,adiantar,{passive:true})});
 setTimeout(function(){gestos.forEach(function(g){removeEventListener(g,adiantar)})},12000);

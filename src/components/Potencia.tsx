@@ -5,7 +5,7 @@ import { Filme } from "./Filme";
 export function Potencia({ naAbertura }: { naAbertura: boolean }) {
   return (
     <section aria-labelledby="t-potencia" className={`bg-white ${naAbertura ? "mov:hidden" : ""}`}>
-      <div className="faixa pb-24 pt-28 lg:pb-36 lg:pt-44">
+      <div className="faixa pb-14 pt-16 lg:pb-24 lg:pt-28">
         <h2 id="t-potencia" className="sr-only">Mais de 2,3 MW instalados em energia solar fotovoltaica</h2>
         <div aria-hidden className="surgir">
           <div className="relative isolate overflow-hidden bg-azul">

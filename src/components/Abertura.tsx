@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Sequencia } from "@/lib/midia";
 import { definirMovimento, useMovimento } from "@/lib/movimento";
 import { carregarQuadros } from "@/lib/quadros";
+import { linkWhatsapp } from "@/content/site";
 import { Filme } from "./Filme";
+import { IconeWhatsapp } from "./Whatsapp";
 
 type Props = {
   imagem: string;
@@ -66,7 +68,7 @@ export function Abertura({ imagem, imagemCelular, video, videoCelular, webm, web
     <section id="inicio" ref={ref} className={`relative h-svh bg-tinta text-white ${longa ? "mov:h-[400svh]" : "mov:h-[230svh]"}`}>
       <div className="sticky top-0 h-svh min-h-[34rem] overflow-hidden">
         <motion.div className="absolute inset-0 origin-[52%_38%]" style={mov ? { scale: escala } : undefined}>
-          <div className="aproximar absolute inset-x-0 bottom-0 top-(--barra) origin-[52%_38%]">
+          <div className="aproximar absolute inset-x-0 bottom-0 top-0 origin-[52%_38%]">
             <picture>
               {imagemCelular && <source media="(max-width: 767px)" srcSet={imagemCelular} />}
               <img src={imagem} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[60%_0%]" />
@@ -79,8 +81,8 @@ export function Abertura({ imagem, imagemCelular, video, videoCelular, webm, web
         <motion.div aria-hidden className="absolute inset-0 bg-tinta" style={{ opacity: mov ? escurece : 0 }} />
         <div aria-hidden className="cortina pointer-events-none absolute inset-0 bg-tinta" />
 
-        <motion.div className="faixa absolute inset-x-0 bottom-0 pb-10 lg:pb-14" style={mov ? { opacity: sai, y: sobe, visibility: visivel } : undefined}>
-          <h1 className="text-[clamp(2rem,10.4vw,4.6rem)] uppercase leading-[0.96] tracking-[-0.04em] lg:whitespace-nowrap lg:text-[min(6.35vw,13vh,7.4rem)]">
+        <motion.div className="faixa absolute inset-x-0 bottom-0 pb-8 lg:pb-14" style={mov ? { opacity: sai, y: sobe, visibility: visivel } : undefined}>
+          <h1 className="text-[clamp(1.6rem,min(8.6vw,5.2svh),4.2rem)] uppercase leading-[0.98] tracking-[-0.04em] lg:whitespace-nowrap lg:text-[min(6.35vw,13vh,7.4rem)]">
             {[["Energia e", "tecnologia"], ["a favor do", "seu negócio."]].map((par, l) => (
               <span key={l} className="block">
                 {par.map((t, i) => (
@@ -92,13 +94,13 @@ export function Abertura({ imagem, imagemCelular, video, videoCelular, webm, web
               </span>
             ))}
           </h1>
-          <div className="chegar mt-7 flex flex-col gap-7 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-[38ch] text-lg leading-snug text-[#e4e8ee] lg:text-[1.35rem]">
+          <div className="chegar mt-4 flex flex-col gap-5 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
+            <p className="max-w-[38ch] text-base leading-snug sm:text-lg text-[#e4e8ee] lg:text-[1.35rem]">
               Soluções integradas em energia solar, mobilidade elétrica e segurança eletrônica.
             </p>
-            <div className="flex flex-wrap items-center gap-x-9 gap-y-3">
-              <a href="#solucoes" className="elo order-2 lg:order-1">Conhecer nossas soluções</a>
-              <a href="#orcamento" className="botao order-1 lg:order-2">Solicitar orçamento</a>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5">
+              <a href={linkWhatsapp} target="_blank" rel="noopener noreferrer" className="botao gap-2.5"><IconeWhatsapp className="size-5" />Falar com a Betel</a>
+              <a href="#solucoes" className="elo">Conhecer nossas soluções</a>
             </div>
           </div>
         </motion.div>
@@ -119,12 +121,13 @@ export function Abertura({ imagem, imagemCelular, video, videoCelular, webm, web
           </>
         )}
 
-        <motion.div className="absolute left-(--margem) top-[calc(var(--barra-alta)+1rem)] z-10" style={mov ? { opacity: sai, visibility: visivel } : undefined}>
+        <motion.div className="absolute left-(--margem) top-[calc(var(--barra)+0.75rem)] z-10" style={mov ? { opacity: sai, visibility: visivel } : undefined}>
           <button
             type="button"
             onClick={() => (mov ? setPausado((v) => !v) : definirMovimento(true))}
-            className="min-h-11 rounded-[2px] bg-tinta/60 px-4 text-sm font-medium text-white transition-colors hover:bg-tinta"
+            className="flex min-h-12 min-w-12 items-center gap-2.5 rounded-[2px] bg-tinta/55 px-4 text-[0.95rem] font-medium text-white transition-colors hover:bg-tinta"
           >
+            <span aria-hidden className={mov && !pausado ? "h-3.5 w-3 border-x-4 border-current" : "border-y-[7px] border-l-[11px] border-y-transparent border-l-current"} />
             {mov ? (pausado ? "Reproduzir filme" : "Pausar filme") : "Ativar movimento"}
           </button>
         </motion.div>

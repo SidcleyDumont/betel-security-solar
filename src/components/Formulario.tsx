@@ -89,6 +89,7 @@ export function Formulario() {
         <button type="submit" className="botao w-full sm:w-auto" disabled={estado === "enviando"}>
           {estado === "enviando" ? "Enviando" : "Solicitar orçamento"}
         </button>
+        <p className="mt-4 max-w-[52ch] text-sm text-ardosia">Privacidade: usamos os dados deste formulário só para responder ao seu pedido de orçamento.</p>
         <div role="status" className="mt-5 font-medium empty:hidden">
           {estado === "enviado" && "Pedido enviado. A Betel responde pelo telefone ou e-mail informado."}
           {(estado === "inativo" || estado === "erro") && (

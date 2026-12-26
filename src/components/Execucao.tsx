@@ -11,8 +11,8 @@ const caminho = (i: number) => `/images/execucao/${etapas[Math.floor(i / N)].id}
 export function Execucao({ terreno }: { terreno: string | null }) {
   const mov = useMovimento();
   return (
-    <section id="execucao" aria-labelledby="t-execucao" className="bg-white text-tinta">
-      <div className="faixa pt-20 lg:pt-28">
+    <section id="execucao" aria-labelledby="t-execucao" className="relative z-10 bg-white text-tinta mov:max-lg:-mt-[13svh]">
+      <div className="faixa pt-10 lg:pt-20">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <h2 id="t-execucao" className="titulo surgir max-w-[9ch]">O trabalho começa no chão</h2>
           {terreno && (
@@ -26,7 +26,7 @@ export function Execucao({ terreno }: { terreno: string | null }) {
             </figure>
           )}
         </div>
-        <p className="surgir max-w-[36ch] pb-12 pt-20 text-[clamp(1.4rem,2.2vw,2.2rem)] font-medium leading-[1.15] tracking-tight lg:pb-16 lg:pt-28">
+        <p className="surgir max-w-[36ch] pb-8 pt-12 text-[clamp(1.4rem,2.2vw,2.2rem)] font-medium leading-[1.15] tracking-tight lg:pb-12 lg:pt-20">
           Filmagens reais da Betel, em campo e na montagem elétrica. As imagens reúnem registros distintos.
         </p>
       </div>
