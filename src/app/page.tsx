@@ -36,7 +36,7 @@ export default function Pagina() {
       <a href="#conteudo" className="botao fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0">Ir para o conteúdo</a>
       <Topo logo={<Logo className="h-full" />} vinheta={midia.vinheta} />
       <main id="conteudo">
-        <Abertura imagem={midia.heroImagem} imagemCelular={midia.heroImagemCelular} video={midia.heroVideo} videoCelular={midia.heroVideoCelular} descida={midia.descida} descidaCelular={midia.descidaCelular} />
+        <Abertura imagem={midia.heroImagem} imagemCelular={midia.heroImagemCelular} video={midia.heroVideo} videoCelular={midia.heroVideoCelular} webm={midia.heroWebm} webmCelular={midia.heroWebmCelular} descida={midia.descida} descidaCelular={midia.descidaCelular} />
         <Potencia naAbertura={!!midia.descida} />
         <Execucao terreno={midia.videoTerreno} />
 
@@ -191,7 +191,7 @@ export default function Pagina() {
           <div className="lg:text-right">
             <p className="text-3xl font-medium tracking-tight">{empresa.nome}</p>
             <p className="mt-2 text-lg text-ardosia">{empresa.slogan}</p>
-            <p className="mt-6 text-sm text-ardosia">O filme de abertura, a vista aérea do terreno e as imagens de soluções são ilustrativos e não mostram obras da Betel. Os vídeos de execução e de projetos são reais.</p>
+            <p className="mt-6 text-sm text-ardosia">A vista aérea do terreno e as imagens de soluções são ilustrativas e não mostram obras da Betel. O filme de abertura e os vídeos de execução e de projetos são reais.</p>
             <p className="mt-1 text-sm text-ardosia">© {new Date().getFullYear()} {empresa.nome}</p>
           </div>
         </div>

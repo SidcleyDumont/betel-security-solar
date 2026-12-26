@@ -23,6 +23,9 @@ const vinheta = primeiro("/brand/logo-animation/vinheta.mp4");
 export const midia = {
   heroVideo: "/videos/hero/hero.mp4",
   heroVideoCelular: primeiro("/videos/hero/hero-celular.mp4"),
+  /** Versões menores, para navegadores que leem AV1. O MP4 continua valendo para os demais. */
+  heroWebm: primeiro("/videos/hero/hero.webm"),
+  heroWebmCelular: primeiro("/videos/hero/hero-celular.webm"),
   heroImagem: primeiro("/images/hero.webp", "/images/hero.jpg") ?? "/images/cenas/fechamento.webp",
   heroImagemCelular: primeiro("/images/hero-celular.webp", "/images/hero-celular.jpg"),
   /** Vista de cima dos painéis, conduzida pela rolagem, que termina dentro do número. */

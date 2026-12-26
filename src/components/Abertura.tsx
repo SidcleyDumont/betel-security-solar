@@ -11,6 +11,8 @@ type Props = {
   imagemCelular: string | null;
   video: string;
   videoCelular: string | null;
+  webm: string | null;
+  webmCelular: string | null;
   descida: Sequencia | null;
   descidaCelular: Sequencia | null;
 };
@@ -29,10 +31,20 @@ const FECHA = [0.55, 0.84] as const;
  * Filme em loop no topo. A rolagem avança, passa para a vista de cima dos painéis e os fecha no número instalado.
  * Sem a sequência da descida, a abertura fica no filme e o número aparece na seção seguinte.
  */
-export function Abertura({ imagem, imagemCelular, video, videoCelular, descida, descidaCelular }: Props) {
+export function Abertura({ imagem, imagemCelular, video, videoCelular, webm, webmCelular, descida, descidaCelular }: Props) {
   const ref = useRef<HTMLElement>(null);
   const mov = useMovimento();
   const [pausado, setPausado] = useState(false);
+  // Na primeira visita, o filme espera a animação da logo, para começar pela primeira cena.
+  const [espera, setEspera] = useState(false);
+  useEffect(() => {
+    const raiz = document.documentElement;
+    const ver = () => setEspera(raiz.dataset.espera === "sim");
+    const obs = new MutationObserver(ver);
+    obs.observe(raiz, { attributes: true, attributeFilter: ["data-espera"] });
+    ver();
+    return () => obs.disconnect();
+  }, []);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const longa = !!descida;
   // Depois da troca de cena o filme fica escondido e não precisa continuar tocando.
@@ -59,7 +71,7 @@ export function Abertura({ imagem, imagemCelular, video, videoCelular, descida, 
               {imagemCelular && <source media="(max-width: 767px)" srcSet={imagemCelular} />}
               <img src={imagem} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[60%_0%]" />
             </picture>
-            <Filme video={video} videoCelular={videoCelular} pausado={pausado || coberto} className="[&_video]:object-[60%_0%]" />
+            <Filme video={video} videoCelular={videoCelular} webm={webm} webmCelular={webmCelular} pausado={pausado || coberto || espera} className="[&_video]:object-[60%_0%]" />
           </div>
         </motion.div>
         {mov && descida && <Descida computador={descida} celular={descidaCelular ?? descida} progresso={p} />}
