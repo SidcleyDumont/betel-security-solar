@@ -6,9 +6,11 @@ export const empresa = {
   desde: 2004,
   emailComercial: "betelssolar@yahoo.com",
   emailAdicional: "claudomiroo@yahoo.com.br",
-  /** PENDENTE: número com DDI e DDD, só dígitos. Com null, o botão não aparece. */
-  whatsapp: null as string | null,
-  whatsappMensagem: "Olá! Quero solicitar um orçamento.",
+  /** Número com DDI e DDD, só dígitos. */
+  whatsapp: "5583988245749",
+  telefone: "(83) 98824-5749",
+  whatsappMensagem: "Olá, Betel. Quero solicitar um orçamento.",
+  atendimento: "Paraíba e Rio Grande do Norte",
 };
 
 export const solucoes = [
@@ -65,7 +67,7 @@ export const areas = [
     id: "infraestrutura",
     titulo: "Infraestrutura tecnológica",
     texto: "A rede que liga computadores, telefones e câmeras da empresa.",
-    itens: ["Telefonia digital IP", "Redes de informática", "Redes de computadores"],
+    itens: ["Telefonia digital IP", "Redes de informática e computadores"],
     acao: "Pedir orçamento de rede",
   },
 ] as const;
@@ -149,6 +151,4 @@ export const ceo = {
   formacao: ["Direito", "Técnico em Contabilidade", "Técnico em Eletrotécnica"],
 };
 
-export const linkWhatsapp = empresa.whatsapp
-  ? `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(empresa.whatsappMensagem)}`
-  : null;
+export const linkWhatsapp = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(empresa.whatsappMensagem)}`;

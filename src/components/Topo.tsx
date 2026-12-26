@@ -4,24 +4,30 @@ import { scriptVinheta } from "@/lib/script-vinheta";
 
 const links = [
   ["#solucoes", "Soluções"],
-  ["#projetos", "Projetos"],
+  ["#trabalhos", "Trabalhos"],
   ["#intelbras", "Intelbras"],
-  ["#empresa", "Empresa"],
+  ["#sobre", "Sobre"],
 ] as const;
 
-/**
- * Barra branca, a cor de fundo da logo original. Na primeira visita ela nasce como um campo
- * que ocupa a tela, apresenta a marca e se recolhe até o topo. A animação fica em globals.css.
- */
+/** Transparente sobre a abertura. Depois dela, uma barra branca baixa, para a leitura não disputar com o conteúdo. */
 export function Topo({ logo, vinheta }: { logo: React.ReactNode; vinheta: Vinheta | null }) {
-  const [rolou, setRolou] = useState(false);
+  const [solido, setSolido] = useState(false);
   const [aberto, setAberto] = useState(false);
 
   useEffect(() => {
-    const ver = () => setRolou(window.scrollY > 80);
+    const ver = () => {
+      const inicio = document.getElementById("inicio");
+      // Com movimento, a abertura termina num campo branco: a barra fica sólida antes dele.
+      const longa = inicio && inicio.offsetHeight > window.innerHeight * 2;
+      setSolido(window.scrollY > (longa ? window.innerHeight * 1.55 : (inicio?.offsetHeight ?? 0) - 90));
+    };
     ver();
     window.addEventListener("scroll", ver, { passive: true });
-    return () => window.removeEventListener("scroll", ver);
+    window.addEventListener("resize", ver);
+    return () => {
+      window.removeEventListener("scroll", ver);
+      window.removeEventListener("resize", ver);
+    };
   }, []);
 
   useEffect(() => {
@@ -35,26 +41,28 @@ export function Topo({ logo, vinheta }: { logo: React.ReactNode; vinheta: Vinhet
     };
   }, [aberto]);
 
-  const baixo = rolou || aberto;
+  const claro = solido || aberto;
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div aria-hidden className={`campo-marca absolute inset-x-0 top-0 bg-white transition-[height] duration-500 ease-firme ${baixo ? "h-(--barra)" : "h-(--barra-alta)"}`} />
+      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-[calc(var(--barra)*1.6)] bg-[linear-gradient(#07090d99,#07090d00)] transition-opacity duration-300 ${claro ? "opacity-0" : ""}`} />
+      <div aria-hidden className={`absolute inset-x-0 top-0 h-(--barra) bg-white transition-opacity duration-300 ${claro ? "shadow-[0_1px_0_#07090d1a]" : "opacity-0"}`} />
       <Entrada vinheta={vinheta} />
-      <div className={`faixa relative flex items-center justify-between gap-6 text-tinta transition-[height] duration-500 ease-firme ${baixo ? "h-(--barra)" : "h-(--barra-alta)"}`}>
-        <a href="#inicio" onClick={() => setAberto(false)} className="marca block h-full shrink-0 py-1">
+      <div className={`depois-da-marca faixa relative flex h-(--barra) items-center justify-between gap-3 transition-colors duration-300 lg:gap-6 ${claro ? "text-tinta" : "text-white"}`}>
+        <a href="#inicio" onClick={() => setAberto(false)} className="-ml-2 block shrink-0 rounded-[4px] bg-white px-2 py-1 text-[2.9rem] leading-none lg:text-[3.6rem]">
           {logo}
         </a>
-        <nav aria-label="Principal" className="depois-da-marca ml-auto hidden gap-9 lg:flex">
+        <nav aria-label="Principal" className="ml-auto hidden gap-9 lg:flex">
           {links.map(([href, nome]) => (
             <a key={href} href={href} className="py-3 font-medium decoration-solar decoration-2 underline-offset-8 hover:underline">
               {nome}
             </a>
           ))}
         </nav>
-        <a href="#orcamento" className="depois-da-marca hidden min-h-11 items-center rounded-[2px] bg-tinta px-5 font-semibold text-white transition-colors hover:bg-solar hover:text-tinta lg:inline-flex">
-          Solicitar orçamento
+        <a href="#orcamento" className={`ml-auto hidden min-h-11 items-center rounded-[2px] px-3.5 text-sm font-semibold transition-colors hover:bg-solar hover:text-tinta min-[375px]:inline-flex lg:ml-0 lg:px-5 lg:text-base ${claro ? "bg-tinta text-white" : "bg-white text-tinta"}`}>
+          <span className="lg:hidden">Orçamento</span>
+          <span className="hidden lg:inline">Solicitar orçamento</span>
         </a>
-        <button type="button" className="depois-da-marca ml-auto min-h-11 px-2 font-semibold lg:hidden" aria-expanded={aberto} aria-controls="menu-celular" onClick={() => setAberto((v) => !v)}>
+        <button type="button" className="min-h-11 px-2 font-semibold max-[374px]:ml-auto lg:hidden" aria-expanded={aberto} aria-controls="menu-celular" onClick={() => setAberto((v) => !v)}>
           {aberto ? "Fechar" : "Menu"}
         </button>
       </div>

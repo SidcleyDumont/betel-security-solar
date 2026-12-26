@@ -1,6 +1,8 @@
+import { Ancora } from "@/components/Ancora";
 import { Abertura } from "@/components/Abertura";
 import { ClipeReal } from "@/components/ClipeReal";
 import { Execucao } from "@/components/Execucao";
+import { Filme } from "@/components/Filme";
 import { Formulario } from "@/components/Formulario";
 import { Logo } from "@/components/Logo";
 import { ImagemCena, Palco, type Quadro } from "@/components/Palco";
@@ -8,6 +10,7 @@ import { PainelProjeto } from "@/components/PainelProjeto";
 import { Potencia } from "@/components/Potencia";
 import { Sistemas } from "@/components/Sistemas";
 import { Topo } from "@/components/Topo";
+import { Whatsapp, IconeWhatsapp } from "@/components/Whatsapp";
 import { areas, ceo, empresa, linkWhatsapp, projetos } from "@/content/site";
 import { midia } from "@/lib/midia";
 import { siteUrl } from "@/lib/url";
@@ -19,6 +22,8 @@ const dadosEstruturados = {
   slogan: empresa.slogan,
   foundingDate: String(empresa.desde),
   email: empresa.emailComercial,
+  telephone: `+${empresa.whatsapp}`,
+  areaServed: ["Paraíba", "Rio Grande do Norte"],
   ...(siteUrl && { url: siteUrl, logo: `${siteUrl}/brand/logo-original/logo-betel-original.jpeg` }),
 };
 
@@ -34,15 +39,16 @@ export default function Pagina() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />
       <a href="#conteudo" className="botao fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0">Ir para o conteúdo</a>
-      <Topo logo={<Logo className="h-full" />} vinheta={midia.vinheta} />
+      <Ancora />
+      <Topo logo={<Logo />} vinheta={midia.vinheta} />
       <main id="conteudo">
         <Abertura imagem={midia.heroImagem} imagemCelular={midia.heroImagemCelular} video={midia.heroVideo} videoCelular={midia.heroVideoCelular} descida={midia.descida} descidaCelular={midia.descidaCelular} />
         <Potencia naAbertura={!!midia.descida} />
         <Execucao terreno={midia.videoTerreno} />
 
         <section id="intelbras" aria-labelledby="t-intelbras" className="relative bg-white">
-          <div className="faixa grid items-center gap-14 py-24 lg:min-h-svh lg:grid-cols-[4fr_8fr] lg:gap-24 lg:pb-20 lg:pt-36">
-            <Logo className="surgir mx-auto w-full max-w-[17rem] lg:max-w-[24rem]" />
+          <div className="faixa grid items-center gap-9 py-16 lg:grid-cols-[4fr_8fr] lg:gap-24 lg:py-28">
+            <Logo className="surgir text-[min(8.5rem,34vw)] lg:text-[11rem]" />
             <div>
               <h2 id="t-intelbras" className="titulo surgir max-w-[13ch]">Distribuidor autorizado Intelbras</h2>
               <p className="surgir mt-8 max-w-[30ch] text-[clamp(1.4rem,2.2vw,2.2rem)] font-medium leading-[1.1] tracking-tight">
@@ -66,7 +72,7 @@ export default function Pagina() {
         </section>
 
         <section id="solucoes" aria-labelledby="t-solucoes" className="bg-white">
-          <div className="faixa pb-20 pt-24 lg:pb-28 lg:pt-32">
+          <div className="faixa pb-8 pt-14 lg:pb-12 lg:pt-24">
             <h2 id="t-solucoes" className="medio surgir max-w-[16ch]">Soluções que trabalham juntas</h2>
           </div>
           <Palco quadros={quadros}>
@@ -86,11 +92,11 @@ export default function Pagina() {
           </Palco>
         </section>
 
-        <section id="projetos" aria-labelledby="t-projetos" className="overflow-clip bg-tinta text-white">
-          <div className="faixa pb-10 pt-24 lg:pb-16 lg:pt-32">
-            <h2 id="t-projetos" className="medio surgir max-w-[16ch]">Trabalhos filmados pela Betel</h2>
+        <section id="trabalhos" aria-labelledby="t-trabalhos" className="overflow-clip bg-tinta text-white">
+          <div className="faixa pb-8 pt-16 lg:pb-14 lg:pt-28">
+            <h2 id="t-trabalhos" className="medio surgir max-w-[16ch]">Trabalhos filmados pela Betel</h2>
           </div>
-          <ul className="space-y-24 pb-28 lg:space-y-28 lg:pb-32">
+          <ul className="space-y-14 pb-16 lg:space-y-28 lg:pb-28">
             {projetos.map((p, i) => {
               const dados = [p.local, p.potencia, p.ano].filter(Boolean).join(", ");
               const texto = (
@@ -121,9 +127,9 @@ export default function Pagina() {
           </ul>
         </section>
 
-        <section id="empresa" aria-labelledby="t-empresa" className="bg-[linear-gradient(var(--color-tinta),var(--color-azul)_55svh)] text-white">
-          <div className="faixa pb-28 pt-28 lg:pb-40 lg:pt-44">
-            <h2 id="t-empresa" className="medio surgir max-w-[20ch]">Da segurança eletrônica à energia solar</h2>
+        <section id="sobre" aria-labelledby="t-sobre" className="bg-[linear-gradient(var(--color-tinta),var(--color-azul)_55svh)] text-white">
+          <div className="faixa pb-16 pt-16 lg:pb-28 lg:pt-32">
+            <h2 id="t-sobre" className="medio surgir max-w-[20ch]">Da segurança eletrônica à energia solar</h2>
             <ol className="mt-12 grid lg:mt-16 lg:grid-cols-3 lg:gap-10">
               {[
                 ["Betel Segurança Eletrônica", "Fundada em 2004"],
@@ -136,7 +142,7 @@ export default function Pagina() {
                 </li>
               ))}
             </ol>
-            <div className={`mt-24 grid gap-14 lg:mt-36 lg:gap-24 ${midia.fotoCeo ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
+            <div className={`mt-14 grid gap-14 lg:mt-28 lg:gap-24 ${midia.fotoCeo ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
               {midia.fotoCeo && (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={midia.fotoCeo} alt={ceo.nome} loading="lazy" className="h-auto w-full" />
@@ -144,9 +150,9 @@ export default function Pagina() {
               <div>
                 <p className="text-xl text-white/80">CEO</p>
                 <h2 id="t-ceo" className="titulo surgir mt-3">{ceo.nome}</h2>
-                <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-2 lg:gap-20">
+                <div className="mt-8 grid gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-20">
                   <p className="surgir text-[clamp(1.4rem,2.2vw,2.2rem)] font-medium leading-[1.15] tracking-tight">
-                    Mais de 23 anos de experiência em segurança eletrônica e prestação de serviços.
+                    Mais de 23 anos de experiência em segurança eletrônica e prestação de serviços, desde antes da fundação da Betel, em 2004.
                   </p>
                   <div>
                     <p className="text-lg text-white/80">Formação</p>
@@ -160,23 +166,25 @@ export default function Pagina() {
           </div>
         </section>
 
-        <section aria-labelledby="t-futuro" className="relative flex min-h-svh items-end overflow-clip bg-tinta text-white">
+        <section aria-labelledby="t-futuro" className="relative flex min-h-[78svh] items-end overflow-clip bg-tinta text-white lg:min-h-[92svh]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/cenas/fechamento.webp" alt="" loading="lazy" className="deriva absolute inset-0 h-full w-full object-cover object-[82%_50%] lg:object-[70%_50%]" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,#07090dd9,#07090d40_50%,#07090d00_75%),linear-gradient(var(--color-azul)_4%,#0e2a4f00_30%)]" />
-          <div className="faixa relative pb-14 pt-52 lg:pb-20">
+          <div className="faixa relative pb-14 pt-36 lg:pb-20">
             <h2 id="t-futuro" className="colosso max-w-[11ch]">Energia que transforma o futuro</h2>
+            <p className="mt-5 max-w-[36ch] text-lg text-[#e4e8ee] lg:mt-8 lg:text-2xl">Conte o que você precisa. A Betel prepara o orçamento do seu projeto.</p>
+            <a href="#orcamento" className="botao mt-7">Solicitar orçamento</a>
           </div>
           <div aria-hidden className="nevoa pointer-events-none absolute inset-0 bg-papel" />
         </section>
 
         <section id="orcamento" aria-labelledby="t-orcamento" className="bg-papel">
-          <div className="faixa grid gap-16 pb-28 pt-24 lg:grid-cols-[5fr_7fr] lg:gap-24 lg:pb-32 lg:pt-32">
+          <div className="faixa grid gap-12 pb-16 pt-16 lg:grid-cols-[5fr_7fr] lg:gap-24 lg:pb-28 lg:pt-28">
             <div>
               <h2 id="t-orcamento" className="titulo max-w-[9ch]">Vamos ao seu projeto</h2>
               <p className="mt-7 max-w-[34ch] text-xl text-ardosia">Conte o tipo de imóvel, a cidade e o que você quer instalar.</p>
-              {linkWhatsapp && <a href={linkWhatsapp} className="botao mt-9" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>}
-              <dl className="mt-12 space-y-6">
+              <a href={linkWhatsapp} className="botao mt-7 gap-2.5" target="_blank" rel="noopener noreferrer"><IconeWhatsapp className="size-5" />Chamar no WhatsApp</a>
+              <dl className="mt-9 space-y-5">
                 <div><dt className="text-ardosia">E-mail comercial</dt><dd><a className="elo break-all text-xl" href={`mailto:${empresa.emailComercial}`}>{empresa.emailComercial}</a></dd></div>
                 <div><dt className="text-ardosia">E-mail adicional</dt><dd><a className="elo break-all text-xl" href={`mailto:${empresa.emailAdicional}`}>{empresa.emailAdicional}</a></dd></div>
               </dl>
@@ -185,14 +193,31 @@ export default function Pagina() {
           </div>
         </section>
       </main>
+      <Whatsapp />
       <footer className="bg-white">
-        <div className="faixa flex flex-col gap-12 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-24">
-          <Logo className="w-56" />
-          <div className="lg:text-right">
-            <p className="text-3xl font-medium tracking-tight">{empresa.nome}</p>
-            <p className="mt-2 text-lg text-ardosia">{empresa.slogan}</p>
-            <p className="mt-6 text-sm text-ardosia">O filme de abertura, a vista aérea do terreno e as imagens de soluções são ilustrativos e não mostram obras da Betel. Os vídeos de execução e de projetos são reais.</p>
-            <p className="mt-1 text-sm text-ardosia">© {new Date().getFullYear()} {empresa.nome}</p>
+        <div className="faixa py-14 lg:py-20">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[4fr_3fr_4fr] lg:gap-16">
+            <div>
+              <Logo className="text-[7rem]" />
+              <p className="mt-5 text-2xl font-medium tracking-tight">{empresa.nome}</p>
+              <p className="mt-1 text-ardosia">{empresa.slogan}</p>
+            </div>
+            <nav aria-label="Rodapé" className="sm:justify-self-center">
+              <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-1">
+                {[["#inicio", "Início"], ["#solucoes", "Soluções"], ["#trabalhos", "Trabalhos"], ["#sobre", "Sobre"], ["#orcamento", "Contato"]].map(([href, nome]) => (
+                  <li key={href}><a href={href} className="inline-flex min-h-11 items-center text-lg font-medium decoration-solar decoration-2 underline-offset-8 hover:underline">{nome}</a></li>
+                ))}
+              </ul>
+            </nav>
+            <dl className="space-y-4">
+              <div><dt className="text-ardosia">Telefone e WhatsApp</dt><dd><a className="elo text-lg" href={linkWhatsapp} target="_blank" rel="noopener noreferrer">{empresa.telefone}</a></dd></div>
+              <div><dt className="text-ardosia">E-mail comercial</dt><dd><a className="elo break-all text-lg" href={`mailto:${empresa.emailComercial}`}>{empresa.emailComercial}</a></dd></div>
+              <div><dt className="text-ardosia">Área de atendimento</dt><dd className="mt-1 text-lg font-medium">{empresa.atendimento}</dd></div>
+            </dl>
+          </div>
+          <div className="mt-10 border-t border-tinta/15 pt-6 text-sm text-ardosia">
+            <p className="max-w-[90ch]">O filme de abertura, a vista aérea do terreno e as imagens de soluções são ilustrativos e não mostram obras da Betel. Os vídeos de execução e de projetos são reais.</p>
+            <p className="mt-1">© {new Date().getFullYear()} {empresa.nome}</p>
           </div>
         </div>
       </footer>
@@ -200,16 +225,17 @@ export default function Pagina() {
   );
 }
 
-/** Com movimento, a imagem vem do palco contínuo; sem movimento, cada cena mostra a sua. */
+/** No computador com movimento, a imagem vem do palco contínuo; nos demais casos, cada cena mostra a sua. */
 function Cena({ quadro, titulo, primeira, children }: { quadro: Quadro; titulo: string; primeira?: boolean; children: React.ReactNode }) {
   return (
-    <article className="relative flex min-h-svh items-end overflow-clip">
-      <div aria-hidden className="absolute inset-0 bg-tinta mov:hidden">
+    <article className="relative flex items-end overflow-clip lg:min-h-svh">
+      <div aria-hidden className="absolute inset-0 bg-tinta mov:lg:hidden">
         <ImagemCena q={quadro} />
+        {quadro.video && <Filme video={quadro.video} className={`max-lg:bottom-auto max-lg:h-[62%] [&_video]:object-cover ${quadro.posicao.replace("object-", "[&_video]:object-")}`} />}
         <div className="absolute inset-0 bg-[linear-gradient(to_top,#07090d_38%,#07090db3_55%,#07090d1a_80%)] lg:[mask-image:linear-gradient(to_bottom,transparent_4%,#000_36%)] lg:bg-[linear-gradient(to_right,#07090dd9,#07090d80_38%,#07090d00_66%),linear-gradient(to_top,#07090d,#07090d00_50%)]" />
       </div>
-      {primeira && <div aria-hidden className="clareia pointer-events-none absolute inset-0 bg-[linear-gradient(#fff_4%,#ffffffb3_30%,#ffffff00_78%)]" />}
-      <div className="faixa ceder relative pb-12 pt-[46svh] lg:pb-16 lg:pt-36">
+      {primeira && <div aria-hidden className="clareia pointer-events-none absolute inset-0 bg-[linear-gradient(#fff,#ffffff00_9rem)]" />}
+      <div className="faixa ceder relative pb-10 pt-[34svh] lg:pb-16 lg:pt-36">
         <h3 className="titulo mb-7 max-w-[10ch] lg:mb-9">{titulo}</h3>
         {children}
       </div>

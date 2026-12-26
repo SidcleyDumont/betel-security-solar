@@ -5,14 +5,14 @@ import { Filme } from "./Filme";
 
 export type Quadro = { id: string; imagem: string; posicao: string; inteira?: boolean; video?: string | null; borda?: string };
 
-/** Fundo único para várias cenas: fica parado enquanto os textos passam, e uma imagem se transforma na outra. */
+/** No computador, fundo único: fica parado enquanto os textos passam, e uma imagem se transforma na outra. No celular, cada cena traz a sua. */
 export function Palco({ quadros, children }: { quadros: Quadro[]; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const pos = useTransform(scrollYProgress, (v) => v * (quadros.length - 1));
   return (
     <div ref={ref} className="relative bg-tinta text-white">
-      <div aria-hidden className="absolute inset-0 hidden mov:block">
+      <div aria-hidden className="absolute inset-0 hidden mov:lg:block">
         <div className="sticky top-(--barra) h-[calc(100svh-var(--barra))] overflow-hidden">
           {quadros.map((q, i) => <Camada key={q.id} q={q} i={i} pos={pos} />)}
           <div className="absolute inset-0 bg-[linear-gradient(to_top,#07090d_38%,#07090db3_55%,#07090d1a_80%)] lg:[mask-image:linear-gradient(to_bottom,transparent_4%,#000_36%)] lg:bg-[linear-gradient(to_right,#07090dd9,#07090d80_38%,#07090d00_66%),linear-gradient(to_top,#07090d,#07090d00_50%)]" />

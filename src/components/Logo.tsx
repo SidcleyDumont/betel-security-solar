@@ -1,19 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
-import { midia } from "@/lib/midia";
 
-/** Logo oficial, sem alteração. No JPEG atual só a margem branca do arquivo fica fora do quadro. */
+/**
+ * As duas marcas lado a lado. Recortes da arte original, sem o resíduo do JPEG em volta e com fundo transparente.
+ * A arte original tem só 500 px: acima de uns 160 px de largura ela perde nitidez. PENDENTE: arte em alta ou vetor.
+ */
 export function Logo({ className = "" }: { className?: string }) {
-  const alt = "Betel Security Energia Solar, distribuidor autorizado Intelbras";
-  if (midia.logoAlta) return <img src={midia.logoAlta} alt={alt} className={`bg-white object-contain ${className}`} />;
   return (
-    <span className={`relative block aspect-[320/394] overflow-hidden bg-white ${className}`}>
-      <img
-        src="/brand/logo-original/logo-betel-original.jpeg"
-        alt={alt}
-        width={500}
-        height={500}
-        className="absolute left-[-28.125%] top-0 h-auto w-[156.25%] max-w-none"
-      />
+    <span className={`logo inline-flex items-center gap-[0.18em] ${className}`}>
+      <img src="/brand/logo-limpa/betel.webp" alt="Betel Security Energia Solar" width={312} height={261} className="h-[1em] w-auto max-w-none" />
+      <img src="/brand/logo-limpa/selo-intelbras.webp" alt="Distribuidor autorizado Intelbras" width={271} height={124} className="h-[0.56em] w-auto max-w-none" />
     </span>
   );
 }

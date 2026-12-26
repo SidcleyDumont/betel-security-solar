@@ -42,10 +42,5 @@ export const midia = {
     imagem: primeiro("/brand/logo-animation/vinheta.webp"),
     imagemCelular: primeiro("/brand/logo-animation/vinheta-celular.webp"),
   },
-  logoAlta: primeiro(
-    "/brand/logo-original/logo-alta.svg",
-    "/brand/logo-original/logo-alta.png",
-    "/brand/logo-original/logo-alta.webp",
-  ),
   fotoCeo: primeiro("/images/equipe/claudomiro.webp", "/images/equipe/claudomiro.jpg"),
 };
