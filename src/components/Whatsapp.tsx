@@ -30,7 +30,7 @@ export function Whatsapp() {
       const passo = lado + 12;
       // Só as linhas de texto que chegam à faixa por onde o botão pode passar.
       const linhas: DOMRect[] = [];
-      const perto = (r: DOMRect) => r.width > 0 && r.right > x && r.bottom > y - 2 * passo - FOLGA && r.top < window.innerHeight;
+      const perto = (r: DOMRect) => r.width > 0 && r.right > x && r.left < window.innerWidth && r.bottom > y - 2 * passo - FOLGA && r.top < window.innerHeight;
       for (const e of document.querySelectorAll<HTMLElement>(`${TEXTOS}, main .botao, main .campo`)) {
         const caixa = e.getBoundingClientRect();
         if (!perto(caixa) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;

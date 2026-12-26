@@ -85,6 +85,9 @@
 /* --meio: altura em que o número repousa. No celular ele fica mais alto e a seção seguinte encosta na legenda. */
 :root { --meio: 0.44; @media (max-width: 1023px) { --meio: 0.27; } }
 .numero { font-size: min(22.6vw, 25rem, 46svh); }
+.sem-barra { scrollbar-width: none; }
+.sem-barra::-webkit-scrollbar { display: none; }
+
 /* Botão flutuante do WhatsApp. */
 .flutua { opacity: 0; visibility: hidden; transform: translateY(var(--subida, 0px)); transition: opacity 0.15s, transform 0.25s var(--ease-firme), visibility 0s 0.2s; }
 .flutua[data-visivel="sim"] { opacity: 1; visibility: visible; transition-delay: 0s; }

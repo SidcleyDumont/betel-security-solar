@@ -1,12 +1,11 @@
 import { Ancora } from "@/components/Ancora";
 import { Abertura } from "@/components/Abertura";
-import { ClipeReal } from "@/components/ClipeReal";
+import { Carrossel } from "@/components/Carrossel";
 import { Execucao } from "@/components/Execucao";
 import { Filme } from "@/components/Filme";
 import { Formulario } from "@/components/Formulario";
 import { Logo } from "@/components/Logo";
 import { ImagemCena, Palco, type Quadro } from "@/components/Palco";
-import { PainelProjeto } from "@/components/PainelProjeto";
 import { Potencia } from "@/components/Potencia";
 import { Sistemas } from "@/components/Sistemas";
 import { Topo } from "@/components/Topo";
@@ -96,35 +95,7 @@ export default function Pagina() {
           <div className="faixa pb-7 pt-12 lg:pb-14 lg:pt-28">
             <h2 id="t-trabalhos" className="medio surgir max-w-[16ch]">Trabalhos filmados pela Betel</h2>
           </div>
-          <ul className="space-y-12 pb-6 lg:space-y-28 lg:pb-16">
-            {projetos.map((p, i) => {
-              const dados = [p.local, p.potencia, p.ano].filter(Boolean).join(", ");
-              const texto = (
-                <div className="surgir">
-                  <h3 className="text-[clamp(2.1rem,5vw,5.4rem)] leading-[0.97] tracking-[-0.035em]">{p.titulo}</h3>
-                  <p className="mt-5 max-w-[32ch] text-lg text-nevoa lg:text-xl">{p.texto}</p>
-                  {dados && <p className="mt-3 text-lg">{dados}</p>}
-                </div>
-              );
-              if (p.momentos) return <li key={p.id}><PainelProjeto p={p}>{texto}</PainelProjeto></li>;
-              if (p.formato === "horizontal")
-                return (
-                  <li key={p.id}>
-                    <ClipeReal id={p.id} titulo={p.titulo} formato="horizontal" />
-                    <div className="faixa mt-10">{texto}</div>
-                  </li>
-                );
-              const inverte = i % 2 === 1;
-              return (
-                <li key={p.id} className={`faixa grid gap-8 lg:items-center lg:gap-20 ${inverte ? "lg:grid-cols-[7fr_5fr]" : "lg:grid-cols-[5fr_7fr]"}`}>
-                  <div className={`w-full max-w-[36rem] ${inverte ? "lg:order-2 lg:justify-self-end" : ""}`}>
-                    <ClipeReal id={p.id} titulo={p.titulo} formato="vertical" />
-                  </div>
-                  <div>{texto}</div>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="pb-10 lg:pb-20"><Carrossel itens={projetos} /></div>
         </section>
 
         <section id="sobre" aria-labelledby="t-sobre" className="bg-[linear-gradient(var(--color-tinta),var(--color-azul)_55svh)] text-white">

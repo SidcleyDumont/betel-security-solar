@@ -102,15 +102,15 @@ export const etapas = [
 
 export const QUADROS_POR_ETAPA = 26;
 
-/** PENDENTE: cidade, potência, ano e autorização de cada obra. Com null, o dado não aparece. */
+/**
+ * Vídeos do carrossel, na ordem em que aparecem. Para incluir mais um, copie um item, troque `id`, título e texto,
+ * e coloque os arquivos public/videos/projetos/<id>.mp4 e public/images/projetos/<id>.webp (a capa).
+ * PENDENTE: cidade, potência, ano e autorização de cada obra. Com null, o dado não aparece.
+ */
 export type Projeto = {
   id: string;
   titulo: string;
   texto: string;
-  /** "horizontal" ocupa a tela de ponta a ponta; "vertical" mantém a filmagem inteira ao lado do texto. */
-  formato: "vertical" | "horizontal";
-  /** Painel de tela cheia com três momentos do vídeo (public/images/projetos/<id>/1, 2 e 3.webp). Aguarda os vídeos novos. */
-  momentos?: boolean;
   local: string | null;
   potencia: string | null;
   ano: string | null;
@@ -121,7 +121,6 @@ export const projetos: Projeto[] = [
     id: "usina-em-solo",
     titulo: "Usina solar em solo",
     texto: "Fileiras de painéis em terreno inclinado.",
-    formato: "vertical",
     local: null,
     potencia: null,
     ano: null,
@@ -130,7 +129,6 @@ export const projetos: Projeto[] = [
     id: "estrutura-e-aterramento",
     titulo: "Estrutura e caixa de inspeção",
     texto: "Postes, contraventamento e caixa no solo.",
-    formato: "vertical",
     local: null,
     potencia: null,
     ano: null,
@@ -139,7 +137,6 @@ export const projetos: Projeto[] = [
     id: "quadro-eletrico",
     titulo: "Montagem de quadro elétrico",
     texto: "Barramentos de cobre e disjuntores.",
-    formato: "vertical",
     local: null,
     potencia: null,
     ano: null,
