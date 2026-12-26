@@ -19,7 +19,7 @@ export function Topo({ logo, vinheta }: { logo: React.ReactNode; vinheta: Vinhet
       const inicio = document.getElementById("inicio");
       // Com movimento, a abertura termina num campo branco: a barra fica sólida antes dele.
       const longa = inicio && inicio.offsetHeight > window.innerHeight * 2;
-      setSolido(window.scrollY > (longa ? window.innerHeight * 1.55 : (inicio?.offsetHeight ?? 0) - 90));
+      setSolido(window.scrollY > (longa ? (inicio.offsetHeight - window.innerHeight) * 0.517 : (inicio?.offsetHeight ?? 0) - 90));
     };
     ver();
     window.addEventListener("scroll", ver, { passive: true });
@@ -67,13 +67,13 @@ export function Topo({ logo, vinheta }: { logo: React.ReactNode; vinheta: Vinhet
         </button>
       </div>
       <nav id="menu-celular" aria-label="Menu" hidden={!aberto} className="relative h-[calc(100svh-var(--barra))] overflow-y-auto bg-tinta text-white lg:hidden">
-        <div className="faixa flex min-h-full flex-col justify-end pb-10 pt-12">
-          {links.map(([href, nome]) => (
-            <a key={href} href={href} onClick={() => setAberto(false)} className="py-3 text-5xl font-medium tracking-tight">
+        <div className="faixa flex min-h-full flex-col justify-end pb-6 pt-4">
+          {[["#inicio", "Início"], ...links, ["#orcamento", "Contato"]].map(([href, nome]) => (
+            <a key={href} href={href} onClick={() => setAberto(false)} className="py-2 text-[min(2.75rem,5.6svh)] font-medium tracking-tight">
               {nome}
             </a>
           ))}
-          <a href="#orcamento" onClick={() => setAberto(false)} className="botao mt-10">Solicitar orçamento</a>
+          <a href="#orcamento" onClick={() => setAberto(false)} className="botao mt-7">Solicitar orçamento</a>
         </div>
       </nav>
     </header>

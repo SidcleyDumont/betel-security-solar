@@ -10,22 +10,45 @@ export function IconeWhatsapp({ className = "" }: { className?: string }) {
   );
 }
 
-/** Aparece ao rolar. Sai da frente enquanto um botão de orçamento ou o campo do formulário passa por baixo dele. */
+const TEXTOS = "main :is(h1,h2,h3,p,li,dt,dd,label,figcaption,button):not(:has(h3,div,img)), footer :is(p,a,dt,dd)";
+const FOLGA = 6;
+
+/** Aparece ao rolar. Nunca fica sobre texto, botão ou campo: sobe até um espaço livre e, se não houver, sai de cena. */
 export function Whatsapp() {
   const ref = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     let raf = 0;
+    let subida = 0;
     const ver = () => {
       raf = 0;
       const a = ref.current;
       if (!a) return;
-      const x = window.innerWidth - a.offsetWidth - 28;
-      const y = window.innerHeight - a.offsetHeight - 28;
-      const encobre = [...document.querySelectorAll<HTMLElement>("main .botao, main .campo, footer a, footer p")].some((b) => {
-        const r = b.getBoundingClientRect();
-        return r.width > 0 && r.right > x && r.bottom > y && r.top < window.innerHeight;
-      });
-      a.dataset.visivel = window.scrollY > window.innerHeight * 0.5 && !encobre ? "sim" : "nao";
+      const lado = a.offsetWidth;
+      const margem = parseFloat(getComputedStyle(a).right);
+      const x = window.innerWidth - lado - margem - FOLGA;
+      const y = window.innerHeight - lado - margem;
+      const passo = lado + 12;
+      // Só as linhas de texto que chegam à faixa por onde o botão pode passar.
+      const linhas: DOMRect[] = [];
+      const perto = (r: DOMRect) => r.width > 0 && r.right > x && r.bottom > y - 2 * passo - FOLGA && r.top < window.innerHeight;
+      for (const e of document.querySelectorAll<HTMLElement>(`${TEXTOS}, main .botao, main .campo`)) {
+        const caixa = e.getBoundingClientRect();
+        if (!perto(caixa) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (e.matches(".botao, .campo, button")) linhas.push(caixa);
+        else {
+          const texto = document.createRange();
+          texto.selectNodeContents(e);
+          linhas.push(...[...texto.getClientRects()].filter(perto));
+        }
+      }
+      const livre = (n: number) => !linhas.some((r) => r.bottom > y - n * passo - FOLGA && r.top < y - n * passo + lado + FOLGA);
+      const lugar = [subida, 0, 1, 2].find(livre);
+      const mostrar = window.scrollY > window.innerHeight * 0.5 && lugar !== undefined;
+      if (lugar !== undefined) {
+        subida = lugar;
+        a.style.setProperty("--subida", `${-lugar * passo}px`);
+      }
+      a.dataset.visivel = mostrar ? "sim" : "nao";
     };
     const pedir = () => { raf ||= requestAnimationFrame(ver); };
     ver();
@@ -38,8 +61,8 @@ export function Whatsapp() {
     };
   }, []);
   return (
-    <a ref={ref} href={linkWhatsapp} target="_blank" rel="noopener noreferrer" aria-label="Falar com a Betel no WhatsApp" className="flutua fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_6px_20px_#07090d59] lg:bottom-7 lg:right-7 lg:size-16">
-      <IconeWhatsapp className="size-8" />
+    <a ref={ref} href={linkWhatsapp} target="_blank" rel="noopener noreferrer" aria-label="Falar com a Betel no WhatsApp" className="flutua fixed bottom-[max(0.625rem,env(safe-area-inset-bottom))] right-2.5 z-40 grid size-13 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_6px_20px_#07090d59] lg:bottom-7 lg:right-7 lg:size-16">
+      <IconeWhatsapp className="size-7 lg:size-8" />
     </a>
   );
 }
