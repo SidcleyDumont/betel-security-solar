@@ -61,11 +61,11 @@ export function Abertura({ imagem, imagemCelular, video, videoCelular, webm, web
   const escala = useTransform(p, [0, 1], longa ? [1, 1.9] : [1, 1.16]);
   const escurece = useTransform(p, longa ? [0.2, 0.34, 0.46, 0.58] : [0.05, 0.6, 0.99, 1], longa ? [0, 0.42, 0.42, 0] : [0, 0.55, 0.55, 0.55]);
   const veu = useTransform(p, longa ? [0.12, 0.3] : [0.99, 1], [1, longa ? 0 : 1]);
-  const legenda = useTransform(p, [0.83, 0.92], [0, 1]);
-  const legendaY = useTransform(p, [0.83, 0.92], ["2.5rem", "0rem"]);
+  const legenda = useTransform(p, [0.75, 0.84], [0, 1]);
+  const legendaY = useTransform(p, [0.75, 0.84], ["2.5rem", "0rem"]);
 
   return (
-    <section id="inicio" ref={ref} className={`relative h-svh bg-tinta text-white ${longa ? "mov:h-[400svh]" : "mov:h-[230svh]"}`}>
+    <section id="inicio" ref={ref} className={`relative h-svh bg-tinta text-white ${longa ? "mov:h-[400svh] mov:max-lg:h-[340svh]" : "mov:h-[230svh]"}`}>
       <div className="sticky top-0 h-svh min-h-[34rem] overflow-hidden">
         <motion.div className="absolute inset-0 origin-[52%_38%]" style={mov ? { scale: escala } : undefined}>
           <div className="aproximar absolute inset-x-0 bottom-0 top-0 origin-[52%_38%]">
@@ -187,7 +187,7 @@ function Descida({ computador, celular, progresso }: { computador: Sequencia; ce
     const larg = letras.reduce((s, x) => s + x.w, 0) + fs * 0.065;
     const m = ctx.measureText("+");
     const x0 = (W - larg) / 2;
-    const base = H * 0.44 + fs * 0.35;
+    const base = H * (parseFloat(estilo.getPropertyValue("--meio")) || 0.44) + fs * 0.35;
     const fx = x0 + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
     const fy = base - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
     const s0 = 1.15 * Math.max(H / (0.12 * fs), W / (0.42 * fs));

@@ -47,8 +47,8 @@ export default function Pagina() {
         <Execucao terreno={midia.videoTerreno} />
 
         <section id="intelbras" aria-labelledby="t-intelbras" className="relative bg-white">
-          <div className="faixa grid items-center gap-9 py-16 lg:grid-cols-[4fr_8fr] lg:gap-24 lg:py-28">
-            <Logo className="surgir text-[min(8.5rem,34vw)] lg:text-[11rem]" />
+          <div className="faixa grid items-center gap-7 py-10 lg:grid-cols-[3fr_9fr] lg:gap-24 lg:py-28">
+            <Logo className="surgir text-[4.5rem] lg:text-[6rem]" />
             <div>
               <h2 id="t-intelbras" className="titulo surgir max-w-[13ch]">Distribuidor autorizado Intelbras</h2>
               <p className="surgir mt-8 max-w-[30ch] text-[clamp(1.4rem,2.2vw,2.2rem)] font-medium leading-[1.1] tracking-tight">
@@ -72,7 +72,7 @@ export default function Pagina() {
         </section>
 
         <section id="solucoes" aria-labelledby="t-solucoes" className="bg-white">
-          <div className="faixa pb-8 pt-14 lg:pb-12 lg:pt-24">
+          <div className="faixa pb-6 pt-6 lg:pb-12 lg:pt-16">
             <h2 id="t-solucoes" className="medio surgir max-w-[16ch]">Soluções que trabalham juntas</h2>
           </div>
           <Palco quadros={quadros}>
@@ -93,10 +93,10 @@ export default function Pagina() {
         </section>
 
         <section id="trabalhos" aria-labelledby="t-trabalhos" className="overflow-clip bg-tinta text-white">
-          <div className="faixa pb-8 pt-16 lg:pb-14 lg:pt-28">
+          <div className="faixa pb-7 pt-12 lg:pb-14 lg:pt-28">
             <h2 id="t-trabalhos" className="medio surgir max-w-[16ch]">Trabalhos filmados pela Betel</h2>
           </div>
-          <ul className="space-y-14 pb-16 lg:space-y-28 lg:pb-28">
+          <ul className="space-y-12 pb-6 lg:space-y-28 lg:pb-16">
             {projetos.map((p, i) => {
               const dados = [p.local, p.potencia, p.ano].filter(Boolean).join(", ");
               const texto = (
@@ -128,7 +128,7 @@ export default function Pagina() {
         </section>
 
         <section id="sobre" aria-labelledby="t-sobre" className="bg-[linear-gradient(var(--color-tinta),var(--color-azul)_55svh)] text-white">
-          <div className="faixa pb-16 pt-16 lg:pb-28 lg:pt-32">
+          <div className="faixa pb-8 pt-10 lg:pb-24 lg:pt-20">
             <h2 id="t-sobre" className="medio surgir max-w-[20ch]">Da segurança eletrônica à energia solar</h2>
             <ol className="mt-12 grid lg:mt-16 lg:grid-cols-3 lg:gap-10">
               {[
@@ -142,7 +142,7 @@ export default function Pagina() {
                 </li>
               ))}
             </ol>
-            <div className={`mt-14 grid gap-14 lg:mt-28 lg:gap-24 ${midia.fotoCeo ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
+            <div className={`mt-10 grid gap-14 lg:mt-24 lg:gap-24 ${midia.fotoCeo ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
               {midia.fotoCeo && (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={midia.fotoCeo} alt={ceo.nome} loading="lazy" className="h-auto w-full" />
@@ -166,11 +166,11 @@ export default function Pagina() {
           </div>
         </section>
 
-        <section aria-labelledby="t-futuro" className="relative flex min-h-[78svh] items-end overflow-clip bg-tinta text-white lg:min-h-[92svh]">
+        <section aria-labelledby="t-futuro" className="relative flex min-h-[64svh] items-end overflow-clip bg-tinta text-white lg:min-h-[92svh]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/cenas/fechamento.webp" alt="" loading="lazy" className="deriva absolute inset-0 h-full w-full object-cover object-[82%_50%] lg:object-[70%_50%]" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,#07090dd9,#07090d40_50%,#07090d00_75%),linear-gradient(var(--color-azul)_4%,#0e2a4f00_30%)]" />
-          <div className="faixa relative pb-14 pt-36 lg:pb-20">
+          <div className="faixa relative pb-12 pt-28 lg:pb-20">
             <h2 id="t-futuro" className="colosso max-w-[11ch]">Energia que transforma o futuro</h2>
             <p className="mt-5 max-w-[36ch] text-lg text-[#e4e8ee] lg:mt-8 lg:text-2xl">Conte o que você precisa. A Betel prepara o orçamento do seu projeto.</p>
             <a href="#orcamento" className="botao mt-7">Solicitar orçamento</a>
@@ -179,7 +179,7 @@ export default function Pagina() {
         </section>
 
         <section id="orcamento" aria-labelledby="t-orcamento" className="bg-papel">
-          <div className="faixa grid gap-12 pb-16 pt-16 lg:grid-cols-[5fr_7fr] lg:gap-24 lg:pb-28 lg:pt-28">
+          <div className="faixa grid gap-10 pb-12 pt-12 lg:grid-cols-[5fr_7fr] lg:gap-24 lg:pb-28 lg:pt-28">
             <div>
               <h2 id="t-orcamento" className="titulo max-w-[9ch]">Vamos ao seu projeto</h2>
               <p className="mt-7 max-w-[34ch] text-xl text-ardosia">Conte o tipo de imóvel, a cidade e o que você quer instalar.</p>
@@ -195,10 +195,10 @@ export default function Pagina() {
       </main>
       <Whatsapp />
       <footer className="bg-white">
-        <div className="faixa py-14 lg:py-20">
+        <div className="faixa py-10 lg:py-16">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[4fr_3fr_4fr] lg:gap-16">
             <div>
-              <Logo className="text-[7rem]" />
+              <Logo className="text-[4rem]" />
               <p className="mt-5 text-2xl font-medium tracking-tight">{empresa.nome}</p>
               <p className="mt-1 text-ardosia">{empresa.slogan}</p>
             </div>

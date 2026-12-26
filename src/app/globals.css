@@ -63,11 +63,11 @@
 @keyframes chegar { from { opacity: 0; transform: translateY(1.5rem); } }
 @keyframes clarear { from { opacity: 1; } to { opacity: 0; } }
 @keyframes aproximar { from { transform: scale(1.09); } }
-[data-mov="sim"] .linha > span { animation: subir 1.25s var(--ease-firme) both; animation-delay: calc(var(--espera) + 0.45s + var(--i) * 0.11s); }
-[data-mov="sim"] .chegar { animation: chegar 1.1s var(--ease-firme) calc(var(--espera) + 1.15s) both; }
+[data-mov="sim"] .linha > span { animation: subir 0.45s var(--ease-firme) both; animation-delay: calc(var(--espera) + var(--i) * 0.035s); }
+[data-mov="sim"] .chegar { animation: chegar 0.4s var(--ease-firme) calc(var(--espera) + 0.1s) both; }
 [data-mov="sim"] .aproximar { animation: aproximar 2.8s var(--ease-firme) var(--espera) both; }
 .cortina, .clareia, .nevoa { opacity: 0; }
-[data-mov="sim"] .cortina { animation: clarear 1.6s ease-out var(--espera) both; }
+[data-mov="sim"] .cortina { animation: clarear 0.5s ease-out var(--espera) both; }
 
 /* O menu chega junto com o título. */
 @keyframes menu-chega { from { opacity: 0; } }
@@ -82,17 +82,21 @@
 [data-espera="sim"] :is(.depois-da-marca, .linha > span, .chegar, .aproximar, .cortina) { animation-play-state: paused; }
 
 /* Número vazado da abertura: o canvas lê este tamanho de letra. */
+/* --meio: altura em que o número repousa. No celular ele fica mais alto e a seção seguinte encosta na legenda. */
+:root { --meio: 0.44; @media (max-width: 1023px) { --meio: 0.27; } }
 .numero { font-size: min(22.6vw, 25rem, 46svh); }
 /* Botão flutuante do WhatsApp. */
-.flutua { opacity: 0; visibility: hidden; transform: translateY(0.75rem); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; }
-.flutua[data-visivel="sim"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.legenda-numero { top: calc(44svh + min(22.6vw, 25rem, 46svh) * 0.5 + 1.75rem); }
+.flutua { opacity: 0; visibility: hidden; transform: translateY(var(--subida, 0px)); transition: opacity 0.15s, transform 0.25s var(--ease-firme), visibility 0s 0.2s; }
+.flutua[data-visivel="sim"] { opacity: 1; visibility: visible; transition-delay: 0s; }
+.legenda-numero { top: calc(100svh * var(--meio) + min(22.6vw, 25rem, 46svh) * 0.5 + 1.75rem); }
+
+@media (max-width: 1023px) { [data-mov="sim"] .encosta { margin-top: calc(-100svh * (1 - var(--meio)) + min(22.6vw, 25rem, 46svh) * 0.5 + 14.5rem); } }
 
 /* Entradas ligadas à rolagem, reversíveis. */
 @supports (animation-timeline: view()) {
-  @keyframes surgir { from { opacity: 0; transform: translateY(3.5rem); } }
+  @keyframes surgir { from { opacity: 0; transform: translateY(1.75rem); } }
   @keyframes deriva { from { transform: translateY(-6%) scale(1.13); } to { transform: translateY(6%) scale(1.13); } }
-  [data-mov="sim"] .surgir { animation: surgir linear both; animation-timeline: view(); animation-range: entry 5% entry 75%; }
+  [data-mov="sim"] .surgir { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% entry 38%; }
   @keyframes ceder { to { opacity: 0; } }
   @keyframes clareia { from { opacity: 1; } to { opacity: 0; } }
   @keyframes nevoa { from { opacity: 0; } to { opacity: 1; } }
