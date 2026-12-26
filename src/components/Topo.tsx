@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { scriptVinheta } from "@/lib/script-vinheta";
 
 const links = [
   ["#solucoes", "Soluções"],
@@ -12,7 +13,7 @@ const links = [
  * Barra branca, a cor de fundo da logo original. Na primeira visita ela nasce como um campo
  * que ocupa a tela, apresenta a marca e se recolhe até o topo. A animação fica em globals.css.
  */
-export function Topo({ logo, vinheta }: { logo: React.ReactNode; vinheta: string | null }) {
+export function Topo({ logo, vinheta }: { logo: React.ReactNode; vinheta: Vinheta | null }) {
   const [rolou, setRolou] = useState(false);
   const [aberto, setAberto] = useState(false);
 
@@ -71,50 +72,19 @@ export function Topo({ logo, vinheta }: { logo: React.ReactNode; vinheta: string
   );
 }
 
-/** Qualquer gesto adianta a apresentação. Com o arquivo da vinheta, o filme da logo toca antes de o campo se recolher. */
-function Entrada({ vinheta }: { vinheta: string | null }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [filme, setFilme] = useState(false);
+export type Vinheta = { video: string; videoCelular: string | null; imagem: string | null; imagemCelular: string | null };
 
-  useEffect(() => {
-    const raiz = document.documentElement;
-    if (raiz.dataset.entrada !== "sim") return;
-    if (vinheta) {
-      raiz.dataset.espera = "sim";
-      setFilme(true);
-    }
-    const seguir = () => {
-      delete raiz.dataset.espera;
-      setFilme(false);
-    };
-    const adiantar = () => {
-      seguir();
-      requestAnimationFrame(() =>
-        document.getAnimations().forEach((a) => {
-          if (a instanceof CSSAnimation && /^(marca-|campo-|menu-|subir|chegar)/.test(a.animationName)) a.updatePlaybackRate(3.5);
-        }),
-      );
-      gestos.forEach((g) => window.removeEventListener(g, adiantar));
-    };
-    const gestos = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
-    gestos.forEach((g) => window.addEventListener(g, adiantar, { passive: true, once: true }));
-    // Se a vinheta não começar em 2,5 s, a página segue sem ela.
-    const limite = window.setTimeout(() => (!video.current || video.current.currentTime === 0) && seguir(), 2500);
-    const fim = window.setTimeout(() => gestos.forEach((g) => window.removeEventListener(g, adiantar)), 12000);
-    return () => {
-      window.clearTimeout(limite);
-      window.clearTimeout(fim);
-      gestos.forEach((g) => window.removeEventListener(g, adiantar));
-      delete raiz.dataset.espera;
-    };
-  }, [vinheta]);
-
-  if (!vinheta || !filme) return null;
-  const encerrar = () => {
-    delete document.documentElement.dataset.espera;
-    setFilme(false);
-  };
+/** Animação da logo na primeira visita. Fica fora da tela e sem baixar nada nas demais; quem a conduz é o script. */
+function Entrada({ vinheta }: { vinheta: Vinheta | null }) {
+  const fundo = (img: string | null) => (img ? `url(${img})` : "none");
   return (
-    <video ref={video} src={vinheta} autoPlay muted playsInline aria-hidden tabIndex={-1} onEnded={encerrar} onError={encerrar} className="pointer-events-none fixed inset-0 z-10 h-svh w-full bg-white object-contain" />
+    <>
+      {vinheta && (
+        <div id="vinheta" aria-hidden suppressHydrationWarning className="vinheta" style={{ "--parada": fundo(vinheta.imagem), "--parada-celular": fundo(vinheta.imagemCelular ?? vinheta.imagem) } as React.CSSProperties}>
+          <video muted playsInline preload="none" tabIndex={-1} disablePictureInPicture data-computador={vinheta.video} data-celular={vinheta.videoCelular ?? undefined} suppressHydrationWarning />
+        </div>
+      )}
+      <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: scriptVinheta }} />
+    </>
   );
 }

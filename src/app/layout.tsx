@@ -12,7 +12,7 @@ const descricao =
   "Projetos e instalações de energia solar, carregadores veiculares, segurança eletrônica e redes. Mais de 2,3 MW instalados. Solicite um orçamento.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")),
   title: titulo,
   description: descricao,
   alternates: siteUrl ? { canonical: "/" } : undefined,

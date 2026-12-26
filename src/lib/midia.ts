@@ -17,6 +17,8 @@ const sequencia = (pasta: string): Sequencia | null => {
   return total > 1 ? { pasta, total } : null;
 };
 
+const vinheta = primeiro("/brand/logo-animation/vinheta.mp4");
+
 /** Basta colocar o arquivo na pasta com um destes nomes: a página passa a usá-lo no próximo build. */
 export const midia = {
   heroVideo: "/videos/hero/hero.mp4",
@@ -34,7 +36,12 @@ export const midia = {
     "seguranca-eletronica": cena("seguranca-eletronica"),
     infraestrutura: cena("infraestrutura"),
   } satisfies Record<SolucaoId, string>,
-  vinheta: primeiro("/brand/logo-animation/vinheta.mp4"),
+  vinheta: vinheta === null ? null : {
+    video: vinheta,
+    videoCelular: primeiro("/brand/logo-animation/vinheta-celular.mp4"),
+    imagem: primeiro("/brand/logo-animation/vinheta.webp"),
+    imagemCelular: primeiro("/brand/logo-animation/vinheta-celular.webp"),
+  },
   logoAlta: primeiro(
     "/brand/logo-original/logo-alta.svg",
     "/brand/logo-original/logo-alta.png",
