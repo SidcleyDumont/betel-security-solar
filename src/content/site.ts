@@ -1,5 +1,9 @@
 /** Textos e dados do site. Só entram fatos do briefing ou visíveis no material do cliente. */
 
+// Chave pública do Web3Forms: define para qual e-mail vão os pedidos de orçamento.
+// Provisória (testes, e-mail do Sidcley). Trocar pela chave criada com o e-mail da Betel.
+export const chaveFormulario = "1af8abb0-91fa-495a-a38d-faebfc982c25";
+
 export const empresa = {
   nome: "Betel Security Solar",
   slogan: "Energia e tecnologia a favor do seu negócio.",

@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { empresa, solucoes } from "@/content/site";
+import { chaveFormulario, empresa, solucoes } from "@/content/site";
 
-type Estado = "pronto" | "enviando" | "enviado" | "inativo" | "erro";
+type Estado = "pronto" | "enviando" | "enviado" | "erro";
 const mensagens: Record<string, string> = {
   nome: "Informe seu nome.",
   empresa: "O nome da empresa está longo demais.",
@@ -39,20 +39,40 @@ export function Formulario() {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     const vazios = ["nome", "telefone", "email", "solucao", "mensagem"].filter((c) => !d[c]?.trim());
+    if (d.email?.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) vazios.push("email");
+    if (d.telefone?.trim() && d.telefone.replace(/\D/g, "").length < 10) vazios.push("telefone");
     if (vazios.length) return falhar(vazios);
+    // Campo invisível: só robôs preenchem.
+    if (d.site) return setEstado("enviado");
     setErros([]);
     setEstado("enviando");
     const nomeSolucao = solucoes.find((s) => s.id === d.solucao)?.nome ?? "";
     const corpo = `Nome: ${d.nome}\nEmpresa: ${d.empresa || "Não informada"}\nTelefone: ${d.telefone}\nE-mail: ${d.email}\nSolução: ${nomeSolucao}\n\n${d.mensagem}`;
     setMailto(`mailto:${empresa.emailComercial}?subject=${encodeURIComponent(`Pedido de orçamento: ${nomeSolucao}`)}&body=${encodeURIComponent(corpo)}`);
     try {
-      const r = await fetch("/api/orcamento", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+      // O Web3Forms recebe o pedido direto do navegador e entrega no e-mail dono da chave.
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: chaveFormulario,
+          subject: `Pedido de orçamento: ${nomeSolucao}`,
+          from_name: "Site Betel Security",
+          replyto: d.email.trim(),
+          Nome: d.nome.trim(),
+          Empresa: d.empresa?.trim() || "Não informada",
+          Telefone: d.telefone.trim(),
+          "E-mail": d.email.trim(),
+          Solução: nomeSolucao,
+          Mensagem: d.mensagem.trim(),
+        }),
+        signal: AbortSignal.timeout(20_000),
+      });
       const j = await r.json();
-      if (r.ok && j.ok) {
+      if (r.ok && j.success === true) {
         form.current?.reset();
         setEstado("enviado");
-      } else if (j.codigo === "campos") falhar(j.campos);
-      else setEstado(j.codigo === "inativo" ? "inativo" : "erro");
+      } else setEstado("erro");
     } catch {
       setEstado("erro");
     }
@@ -92,9 +112,9 @@ export function Formulario() {
         <p className="mt-4 max-w-[52ch] text-sm text-ardosia">Privacidade: usamos os dados deste formulário só para responder ao seu pedido de orçamento.</p>
         <div role="status" className="mt-5 font-medium empty:hidden">
           {estado === "enviado" && "Pedido enviado. A Betel responde pelo telefone ou e-mail informado."}
-          {(estado === "inativo" || estado === "erro") && (
+          {estado === "erro" && (
             <p>
-              {estado === "inativo" ? "O envio automático ainda não está ativo. " : "Não foi possível enviar agora. "}
+              Não foi possível enviar agora.{" "}
               <a className="underline decoration-solar decoration-2 underline-offset-4" href={mailto}>Enviar este pedido pelo seu e-mail</a>
             </p>
           )}
