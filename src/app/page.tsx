@@ -139,7 +139,7 @@ export default function Pagina() {
 
         <section aria-labelledby="t-futuro" className="relative flex min-h-[64svh] items-end overflow-clip bg-tinta text-white lg:min-h-[92svh]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/cenas/fechamento.webp" alt="" loading="lazy" className="deriva absolute inset-0 h-full w-full object-cover object-[82%_50%] lg:object-[70%_50%]" />
+          <img src="/images/cenas/fechamento.webp" alt="" width={1920} height={1080} loading="lazy" className="deriva absolute inset-0 h-full w-full object-cover object-[82%_50%] lg:object-[70%_50%]" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,#07090dd9,#07090d40_50%,#07090d00_75%),linear-gradient(var(--color-azul)_4%,#0e2a4f00_30%)]" />
           <div className="faixa relative pb-12 pt-28 lg:pb-20">
             <h2 id="t-futuro" className="colosso max-w-[11ch]">Energia que transforma o futuro</h2>

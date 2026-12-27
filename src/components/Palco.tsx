@@ -45,6 +45,8 @@ export function ImagemCena({ q, className = "" }: { q: Quadro; className?: strin
     <img
       src={q.imagem}
       alt=""
+      width={1920}
+      height={1080}
       loading="lazy"
       className={`absolute right-0 top-0 h-full w-full object-cover max-lg:h-[62%] ${q.inteira ? "" : `lg:w-[74%] ${q.borda ?? "lg:[mask-image:linear-gradient(to_right,transparent,#000_38%)]"}`} ${q.posicao} ${className}`}
     />

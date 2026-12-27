@@ -10,7 +10,7 @@ export function Potencia({ naAbertura }: { naAbertura: boolean }) {
         <div aria-hidden className="surgir">
           <div className="relative isolate overflow-hidden bg-azul">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/cenas/potencia.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/images/cenas/potencia.webp" alt="" width={1280} height={720} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <Filme video="/videos/institucional/potencia.mp4" />
             <p className="relative -m-px whitespace-nowrap bg-white text-center text-[min(23.4vw,25rem)] font-bold leading-[0.98] tracking-[-0.065em] text-black mix-blend-screen lg:text-[min(22.6vw,25rem)]">
               +2,3 MW

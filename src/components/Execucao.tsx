@@ -19,7 +19,7 @@ export function Execucao({ terreno }: { terreno: string | null }) {
             <figure className="surgir">
               <div className="relative aspect-video overflow-hidden bg-noite">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/cenas/terreno.webp" alt="Vista aérea de um terreno aberto ao amanhecer" width={1120} height={630} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <img src="/images/cenas/terreno.webp" srcSet="/images/cenas/terreno-720.webp 720w, /images/cenas/terreno.webp 1120w" sizes="(max-width: 1023px) calc(100vw - 2.5rem), 56vw" alt="Vista aérea de um terreno aberto ao amanhecer" width={1120} height={630} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 <Filme video={terreno} />
               </div>
               <figcaption className="mt-3 text-sm text-ardosia">Imagem ilustrativa, feita com inteligência artificial. Não mostra uma obra da Betel.</figcaption>

@@ -70,8 +70,8 @@ export function Abertura({ imagem, imagemCelular, video, videoCelular, webm, web
         <motion.div className="absolute inset-0 origin-[52%_38%]" style={mov ? { scale: escala } : undefined}>
           <div className="aproximar absolute inset-x-0 bottom-0 top-0 origin-[52%_38%]">
             <picture>
-              {imagemCelular && <source media="(max-width: 767px)" srcSet={imagemCelular} />}
-              <img src={imagem} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[60%_0%]" />
+              {imagemCelular && <source media="(max-width: 767px)" srcSet={imagemCelular} width={720} height={1280} />}
+              <img src={imagem} alt="" width={1600} height={900} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[60%_0%]" />
             </picture>
             <Filme video={video} videoCelular={videoCelular} webm={webm} webmCelular={webmCelular} pausado={pausado || coberto || espera} className="[&_video]:object-[60%_0%]" />
           </div>
