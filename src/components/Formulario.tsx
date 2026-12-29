@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { chaveFormulario, empresa, solucoes } from "@/content/site";
 
+const ASSUNTO = "Novo pedido de orçamento | Betel Security Solar";
+
 type Estado = "pronto" | "enviando" | "enviado" | "erro";
 const mensagens: Record<string, string> = {
   nome: "Informe seu nome.",
@@ -47,8 +49,9 @@ export function Formulario() {
     setErros([]);
     setEstado("enviando");
     const nomeSolucao = solucoes.find((s) => s.id === d.solucao)?.nome ?? "";
-    const corpo = `Nome: ${d.nome}\nEmpresa: ${d.empresa || "Não informada"}\nTelefone: ${d.telefone}\nE-mail: ${d.email}\nSolução: ${nomeSolucao}\n\n${d.mensagem}`;
-    setMailto(`mailto:${empresa.emailComercial}?subject=${encodeURIComponent(`Pedido de orçamento: ${nomeSolucao}`)}&body=${encodeURIComponent(corpo)}`);
+    const corpo = `Nome: ${d.nome}\nEmpresa: ${d.empresa || "Não informada"}\nTelefone: ${d.telefone}\nE-mail: ${d.email}\nSolução solicitada: ${nomeSolucao}\n\n${d.mensagem}`;
+    setMailto(`mailto:${empresa.emailOrcamentos}?subject=${encodeURIComponent(ASSUNTO)}&body=${encodeURIComponent(corpo)}`);
+    if (!chaveFormulario) return setEstado("erro");
     try {
       // O Web3Forms recebe o pedido direto do navegador e entrega no e-mail dono da chave.
       const r = await fetch("https://api.web3forms.com/submit", {
@@ -56,14 +59,14 @@ export function Formulario() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: chaveFormulario,
-          subject: `Pedido de orçamento: ${nomeSolucao}`,
-          from_name: "Site Betel Security",
+          subject: ASSUNTO,
+          from_name: "Betel Security Solar",
           replyto: d.email.trim(),
           Nome: d.nome.trim(),
           Empresa: d.empresa?.trim() || "Não informada",
           Telefone: d.telefone.trim(),
           "E-mail": d.email.trim(),
-          Solução: nomeSolucao,
+          "Solução solicitada": nomeSolucao,
           Mensagem: d.mensagem.trim(),
         }),
         signal: AbortSignal.timeout(20_000),

@@ -1,8 +1,14 @@
 /** Textos e dados do site. Só entram fatos do briefing ou visíveis no material do cliente. */
 
-// Chave pública do Web3Forms: define para qual e-mail vão os pedidos de orçamento.
-// Provisória (testes, e-mail do Sidcley). Trocar pela chave criada com o e-mail da Betel.
-export const chaveFormulario = "1af8abb0-91fa-495a-a38d-faebfc982c25";
+// Chave do Web3Forms: define para qual e-mail vão os pedidos de orçamento.
+// Deve ser criada com o e-mail de `emailOrcamentos` e cadastrada na Vercel (Production).
+// Ela aparece no navegador, como o Web3Forms prevê. Só não fica no código.
+export const chaveFormulario = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ?? "";
+
+// Sem a chave, a publicação falha e o site que está no ar continua funcionando.
+if (process.env.VERCEL_ENV === "production" && !chaveFormulario) {
+  throw new Error("Falta a variável NEXT_PUBLIC_WEB3FORMS_KEY no ambiente Production da Vercel.");
+}
 
 export const empresa = {
   nome: "Betel Security Solar",
@@ -10,6 +16,8 @@ export const empresa = {
   desde: 2004,
   emailComercial: "betelssolar@yahoo.com",
   emailAdicional: "claudomiroo@yahoo.com.br",
+  /** Recebe os pedidos de orçamento. */
+  emailOrcamentos: "claudomiroo@yahoo.com.br",
   /** Número com DDI e DDD, só dígitos. */
   whatsapp: "5583988245749",
   telefone: "(83) 98824-5749",
