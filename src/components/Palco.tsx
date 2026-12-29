@@ -3,7 +3,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 import { useRef, useState } from "react";
 import { Filme } from "./Filme";
 
-export type Quadro = { id: string; imagem: string; posicao: string; inteira?: boolean; video?: string | null; borda?: string };
+export type Quadro = { id: string; imagem: string; alt: string; posicao: string; inteira?: boolean; video?: string | null; borda?: string };
 
 /** No computador, fundo único: fica parado enquanto os textos passam, e uma imagem se transforma na outra. No celular, cada cena traz a sua. */
 export function Palco({ quadros, children }: { quadros: Quadro[]; children: React.ReactNode }) {
@@ -32,7 +32,7 @@ function Camada({ q, i, pos }: { q: Quadro; i: number; pos: MotionValue<number> 
   useMotionValueEvent(pos, "change", (v) => setCoberta(v > i + 0.8));
   return (
     <motion.div style={{ opacity, scale }} data-camada={q.id} className="absolute inset-0 bg-tinta">
-      <ImagemCena q={q} />
+      <ImagemCena q={{ ...q, alt: "" }} />
       {q.video && <Filme video={q.video} pausado={coberta} className={`max-lg:bottom-auto max-lg:h-[62%] [&_video]:object-cover ${q.posicao.replace("object-", "[&_video]:object-")}`} />}
     </motion.div>
   );
@@ -44,7 +44,7 @@ export function ImagemCena({ q, className = "" }: { q: Quadro; className?: strin
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
       src={q.imagem}
-      alt=""
+      alt={q.alt}
       width={1920}
       height={1080}
       loading="lazy"

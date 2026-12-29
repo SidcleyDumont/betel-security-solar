@@ -13,7 +13,6 @@ export function Sistemas() {
   const [id, setId] = useState<SistemaId>("on-grid");
   const base = useId();
   const abas = useRef<(HTMLButtonElement | null)[]>([]);
-  const atual = sistemas.find((s) => s.id === id)!;
 
   const tecla = (e: React.KeyboardEvent, i: number) => {
     const n = sistemas.length;
@@ -48,7 +47,10 @@ export function Sistemas() {
         ))}
       </div>
       <div role="tabpanel" id={`${base}-painel`} aria-labelledby={`${base}-${id}`} className="mt-6">
-        <p className="min-h-[7.5rem] max-w-[46ch] text-lg text-[#dde2ea] sm:min-h-[5.5rem]">{atual.texto}</p>
+        {/* Os três textos ficam na página, para os buscadores lerem; só o do sistema escolhido aparece. */}
+        {sistemas.map((s) => (
+          <p key={s.id} hidden={s.id !== id} className="min-h-[7.5rem] max-w-[46ch] text-lg text-[#dde2ea] sm:min-h-[5.5rem]">{s.texto}</p>
+        ))}
         <ul aria-label="Componentes do sistema" className="grid grid-cols-4 gap-1.5 lg:gap-3">
           {componentes.map(([nome, usos]) => {
             const usa = (usos as readonly string[]).includes(id);

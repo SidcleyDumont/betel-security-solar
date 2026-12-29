@@ -97,7 +97,7 @@ export function Carrossel({ itens }: { itens: Projeto[] }) {
         {itens.map((p, i) => (
           <li key={p.id} inert={i !== atual} aria-label={`${i + 1} de ${total}`} className="w-full shrink-0 snap-start snap-always">
             <div className="faixa grid gap-5 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20">
-              <Video id={p.id} titulo={p.titulo} ativo={i === atual} aoTocar={setTocando} aoTerminar={() => { mexeu.current = false; setGesto((n) => n + 1); }} />
+              <Video id={p.id} titulo={p.titulo} alt={p.alt} ativo={i === atual} aoTocar={setTocando} aoTerminar={() => { mexeu.current = false; setGesto((n) => n + 1); }} />
               <div>
                 <h3 className="text-[clamp(1.9rem,4.4vw,4.8rem)] leading-[0.98] tracking-[-0.035em]">{p.titulo}</h3>
                 <p className="mt-3 max-w-[32ch] text-lg text-nevoa lg:mt-5 lg:text-xl">{p.texto}</p>
@@ -137,7 +137,7 @@ const Seta = ({ direita = false }: { direita?: boolean }) => (
 );
 
 /** Filmagem original, inteira. O arquivo só é pedido no primeiro "Assistir". Pausa ao trocar de vídeo ou sair da tela. */
-function Video({ id, titulo, ativo, aoTocar, aoTerminar }: { id: string; titulo: string; ativo: boolean; aoTocar: (toca: boolean) => void; aoTerminar: () => void }) {
+function Video({ id, titulo, alt, ativo, aoTocar, aoTerminar }: { id: string; titulo: string; alt: string; ativo: boolean; aoTocar: (toca: boolean) => void; aoTerminar: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [pedido, setPedido] = useState(false);
   const [tocando, setTocando] = useState(false);
@@ -164,7 +164,7 @@ function Video({ id, titulo, ativo, aoTocar, aoTerminar }: { id: string; titulo:
   return (
     <div className="relative h-[min(47svh,34rem)] overflow-hidden bg-noite lg:h-[min(60svh,44rem)]">
       <img src={capa} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl" />
-      <img src={capa} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
+      <img src={capa} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
       <video
         ref={ref}
         src={pedido ? `/videos/projetos/${id}.mp4` : undefined}

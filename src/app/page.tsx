@@ -10,27 +10,65 @@ import { Potencia } from "@/components/Potencia";
 import { Sistemas } from "@/components/Sistemas";
 import { Topo } from "@/components/Topo";
 import { Whatsapp, IconeWhatsapp } from "@/components/Whatsapp";
-import { areas, ceo, empresa, linkWhatsapp, projetos } from "@/content/site";
+import { areas, busca, ceo, empresa, linkWhatsapp, projetos, sistemas } from "@/content/site";
 import { midia } from "@/lib/midia";
 import { siteUrl } from "@/lib/url";
 
-const dadosEstruturados = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
+const atendimento = ["Paraíba", "Rio Grande do Norte"].map((name) => ({ "@type": "State", name }));
+
+/** Só repete o que está na página ou foi confirmado pelo cliente. */
+const servicos = [
+  ...sistemas.map((s) => ({ nome: `Energia solar ${s.nome === "Híbrido" ? "híbrida com baterias" : s.nome.toLowerCase()}`, texto: s.texto })),
+  ...areas.map((a) => ({ nome: a.titulo, texto: `${a.texto} ${a.itens.join(", ")}.` })),
+];
+
+const negocio = {
+  "@type": "LocalBusiness",
+  "@id": `${siteUrl ?? ""}/#empresa`,
   name: empresa.nome,
+  description: busca.descricao,
   slogan: empresa.slogan,
   foundingDate: String(empresa.desde),
   email: empresa.emailComercial,
   telephone: `+${empresa.whatsapp}`,
-  areaServed: ["Paraíba", "Rio Grande do Norte"],
-  ...(siteUrl && { url: siteUrl, logo: `${siteUrl}/brand/logo-original/logo-betel-original.jpeg` }),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: empresa.endereco.rua,
+    addressLocality: empresa.endereco.cidade,
+    addressRegion: empresa.endereco.uf,
+    addressCountry: "BR",
+  },
+  areaServed: atendimento,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Soluções",
+    itemListElement: servicos.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: s.nome, description: s.texto, areaServed: atendimento },
+    })),
+  },
+  ...(siteUrl && {
+    url: siteUrl,
+    logo: `${siteUrl}/brand/logo-original/logo-betel-original.jpeg`,
+    image: `${siteUrl}/brand/logo-original/logo-betel-original.jpeg`,
+  }),
+};
+
+const dadosEstruturados = {
+  "@context": "https://schema.org",
+  "@graph": [
+    negocio,
+    ...(siteUrl
+      ? [{ "@type": "WebSite", "@id": `${siteUrl}/#site`, url: siteUrl, name: empresa.nome, inLanguage: "pt-BR", publisher: { "@id": negocio["@id"] } }]
+      : []),
+  ],
 };
 
 const quadros: Quadro[] = [
-  { id: "energia-solar", imagem: midia.cenas["energia-solar"], posicao: "object-[40%_0%]", inteira: true, video: midia.videoEnergiaSolar },
-  { id: "mobilidade-eletrica", imagem: midia.cenas["mobilidade-eletrica"], posicao: "object-[62%_50%]" },
-  { id: "seguranca-eletronica", imagem: midia.cenas["seguranca-eletronica"], posicao: "object-[82%_50%]" },
-  { id: "infraestrutura", imagem: midia.cenas.infraestrutura, posicao: "object-[70%_50%]", borda: "lg:[mask-image:linear-gradient(to_right,transparent_10%,#000_62%)]" },
+  { id: "energia-solar", imagem: midia.cenas["energia-solar"], alt: "Imagem ilustrativa: vista aérea de uma usina solar ao amanhecer", posicao: "object-[40%_0%]", inteira: true, video: midia.videoEnergiaSolar },
+  { id: "mobilidade-eletrica", imagem: midia.cenas["mobilidade-eletrica"], alt: "Imagem ilustrativa: conector de um carregador para veículo elétrico", posicao: "object-[62%_50%]" },
+  { id: "seguranca-eletronica", imagem: midia.cenas["seguranca-eletronica"], alt: "Imagem ilustrativa: câmera de segurança", posicao: "object-[82%_50%]" },
+  { id: "infraestrutura", imagem: midia.cenas.infraestrutura, alt: "Imagem ilustrativa: cabos de rede ligados em um rack", posicao: "object-[70%_50%]", borda: "lg:[mask-image:linear-gradient(to_right,transparent_10%,#000_62%)]" },
 ];
 
 export default function Pagina() {
@@ -183,6 +221,15 @@ export default function Pagina() {
             <dl className="space-y-4">
               <div><dt className="text-ardosia">Telefone e WhatsApp</dt><dd><a className="elo text-lg" href={linkWhatsapp} target="_blank" rel="noopener noreferrer">{empresa.telefone}</a></dd></div>
               <div><dt className="text-ardosia">E-mail comercial</dt><dd><a className="elo break-all text-lg" href={`mailto:${empresa.emailComercial}`}>{empresa.emailComercial}</a></dd></div>
+              <div>
+                <dt className="text-ardosia">Endereço</dt>
+                <dd className="flex items-start gap-2">
+                  <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className="mt-[0.7rem] size-5 shrink-0 text-ardosia"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                  <a className="py-2 text-lg font-semibold underline decoration-solar decoration-2 underline-offset-[6px]" href={empresa.endereco.mapa} target="_blank" rel="noopener noreferrer">
+                    {empresa.endereco.rua}, {empresa.endereco.cidade} – {empresa.endereco.uf}<span className="sr-only"> (abre o Google Maps em nova aba)</span>
+                  </a>
+                </dd>
+              </div>
               <div><dt className="text-ardosia">Área de atendimento</dt><dd className="mt-1 text-lg font-medium">{empresa.atendimento}</dd></div>
             </dl>
           </div>

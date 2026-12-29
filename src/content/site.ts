@@ -19,10 +19,24 @@ export const empresa = {
   /** Recebe os pedidos de orçamento. */
   emailOrcamentos: "claudomiroo@yahoo.com.br",
   /** Número com DDI e DDD, só dígitos. */
-  whatsapp: "5583988245749",
-  telefone: "(83) 98824-5749",
+  whatsapp: "5583996353253",
+  telefone: "(83) 99635-3253",
   whatsappMensagem: "Olá, Betel. Quero solicitar um orçamento.",
   atendimento: "Paraíba e Rio Grande do Norte",
+  /** Confirmado pelo cliente. PENDENTE: CEP e horário de atendimento. */
+  endereco: {
+    rua: "Rua Rodrigues Alves, nº 10, Planalto",
+    cidade: "Mamanguape",
+    uf: "PB",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Betel+Security+energia+solar%2C+Rua+Rodrigues+Alves%2C+10%2C+Mamanguape%2C+PB",
+  },
+};
+
+/** Título e descrição que aparecem na busca, na aba do navegador e ao compartilhar o link. */
+export const busca = {
+  titulo: "Energia solar e segurança em Mamanguape | Betel Security Solar",
+  descricao:
+    "Energia solar residencial e industrial, com ou sem baterias, carregadores veiculares e segurança eletrônica. Em Mamanguape, atende PB e RN. Peça orçamento.",
 };
 
 export const solucoes = [
@@ -123,6 +137,8 @@ export type Projeto = {
   id: string;
   titulo: string;
   texto: string;
+  /** Descreve a capa do vídeo. */
+  alt: string;
   local: string | null;
   potencia: string | null;
   ano: string | null;
@@ -133,6 +149,7 @@ export const projetos: Projeto[] = [
     id: "usina-em-solo",
     titulo: "Usina solar em solo",
     texto: "Fileiras de painéis em terreno inclinado.",
+    alt: "Painéis solares fixados em estrutura metálica no solo",
     local: null,
     potencia: null,
     ano: null,
@@ -141,6 +158,7 @@ export const projetos: Projeto[] = [
     id: "estrutura-e-aterramento",
     titulo: "Estrutura e caixa de inspeção",
     texto: "Postes, contraventamento e caixa no solo.",
+    alt: "Caixa de inspeção de concreto no solo, sob a estrutura metálica dos painéis",
     local: null,
     potencia: null,
     ano: null,
@@ -149,6 +167,7 @@ export const projetos: Projeto[] = [
     id: "quadro-eletrico",
     titulo: "Montagem de quadro elétrico",
     texto: "Barramentos de cobre e disjuntores.",
+    alt: "Disjuntores e barramentos de cobre sobre a placa de montagem de um quadro elétrico",
     local: null,
     potencia: null,
     ano: null,
