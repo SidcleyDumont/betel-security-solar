@@ -8,6 +8,10 @@
   --color-nevoa: #a9b3c1;
   --color-ardosia: #485363;
   --color-solar: #f29a1f;
+  --color-verde: #0b6b3f;
+  --color-verde-escuro: #084f2f;
+  --color-verde-claro: #e8f3ed;
+  --color-linha: #dde3e8;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
   --ease-firme: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -109,3 +113,47 @@
   [data-mov="sim"] .nevoa { animation: nevoa linear both; animation-timeline: view(); animation-range: exit 25% exit 95%; }
   [data-mov="sim"] .deriva { animation: deriva linear both; animation-timeline: view(); }
 }
+
+/* ---------- Portal: base visual nova. As regras acima saem quando a homepage antiga for substituída. ---------- */
+@utility conteudo { width: min(100% - 2.5rem, 80rem); margin-inline: auto; @media (min-width: 768px) { width: min(100% - 4rem, 80rem); } }
+@utility t-banner { font-size: clamp(2.1rem, 4.4vw, 3.75rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 650; }
+@utility t-secao { font-size: clamp(1.65rem, 2.8vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 650; }
+@utility t-card { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.01em; font-weight: 650; }
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.25rem; padding: 0.75rem 1.5rem;
+  border: 1.5px solid var(--color-verde); border-radius: 0.5rem; background: var(--color-verde); color: white; font-weight: 600; line-height: 1.25; text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  &:hover { background: var(--color-verde-escuro); border-color: var(--color-verde-escuro); }
+  &:disabled { opacity: 0.6; cursor: wait; }
+}
+@utility link-verde { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 600; color: var(--color-verde); text-underline-offset: 4px; &:hover { text-decoration: underline; } }
+@layer components {
+  .portal { background: white; font-size: 1.0625rem; line-height: 1.55; }
+  .portal :is(h1, h2, h3) { font-stretch: 104%; }
+  .portal :focus-visible { outline-color: var(--color-verde); outline-offset: 2px; }
+  .portal .bg-verde :focus-visible { outline-color: white; }
+}
+.btn-pequeno { min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 0.95rem; }
+.btn-contorno { background: white; color: var(--color-verde); }
+.btn-contorno:hover { background: var(--color-verde-claro); color: var(--color-verde-escuro); }
+.card { overflow: hidden; border: 1px solid var(--color-linha); border-radius: 0.5rem; background: white; transition: border-color 0.2s, box-shadow 0.2s; }
+.card:hover { border-color: var(--color-verde); box-shadow: 0 14px 30px -18px #07090d59; }
+[data-mov="sim"] .card-foto { transition: transform 0.5s var(--ease-firme); }
+[data-mov="sim"] .card:hover .card-foto { transform: scale(1.04); }
+/* O formulário é o mesmo da homepage antiga: aqui só muda a aparência. */
+html:has(.portal) { background: white; }
+.portal section[id] { scroll-margin-top: 4.5rem; @media (min-width: 1280px) { scroll-margin-top: 5rem; } }
+.portal form { gap: 1.25rem; }
+.portal form label { margin-bottom: 0.4rem; font-weight: 600; color: var(--color-tinta); }
+.portal .campo { min-height: 3.25rem; padding: 0.7rem 0.9rem; border: 1px solid #78838f; border-radius: 0.5rem; background: white; font-size: 1rem; }
+.portal .campo:focus { outline: 2px solid var(--color-verde); outline-offset: 0; border-color: var(--color-verde); box-shadow: none; }
+.portal .campo[aria-invalid="true"] { border-color: #b3261e; box-shadow: none; }
+.portal .botao { min-height: 3.25rem; border-radius: 0.5rem; background: var(--color-verde); color: white; font-size: 1rem; letter-spacing: 0; text-transform: none; transition: background-color 0.2s; }
+.portal .botao:hover { background: var(--color-verde-escuro); }
+.portal .botao::before { content: none; }
+/* O corte inclinado repete o ângulo do painel solar da logo. */
+@media (min-width: 1024px) { .corte { clip-path: polygon(11% 0, 100% 0, 100% 100%, 0 100%); } }
+.rotulo { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+.campo-caixa { width: 100%; min-height: 3.25rem; padding: 0.7rem 0.9rem; border: 1px solid #78838f; border-radius: 0.5rem; background: white; color: var(--color-tinta); font: inherit; font-size: 1rem; }
+.campo-caixa:focus { outline: 2px solid var(--color-verde); outline-offset: 0; border-color: var(--color-verde); }
+.campo-caixa[aria-invalid="true"] { border-color: #b3261e; }

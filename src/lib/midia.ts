@@ -39,6 +39,12 @@ export const midia = {
     "seguranca-eletronica": cena("seguranca-eletronica"),
     infraestrutura: cena("infraestrutura"),
   } satisfies Record<SolucaoId, string>,
+  /** Fotos dos cards das áreas. Para trocar, basta substituir o arquivo em public/images/areas. */
+  areas: {
+    "energia-solar": primeiro("/images/areas/energia-solar.webp") ?? "/images/projetos/usina-em-solo.webp",
+    "seguranca-eletronica": primeiro("/images/areas/seguranca-eletronica.webp") ?? "/images/cenas/seguranca-eletronica.webp",
+    "mobilidade-eletrica": primeiro("/images/areas/mobilidade-eletrica.webp") ?? "/images/cenas/mobilidade-eletrica.webp",
+  },
   vinheta: vinheta === null ? null : {
     video: vinheta,
     videoCelular: primeiro("/brand/logo-animation/vinheta-celular.mp4"),

@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { chaveFormulario, empresa, solucoes } from "@/content/site";
+import { chaveFormulario, empresa, solucoes, type SolucaoId } from "@/content/site";
 
 const ASSUNTO = "Novo pedido de orçamento | Betel Security Solar";
 
-type Estado = "pronto" | "enviando" | "enviado" | "erro";
+type Estado = "pronto" | "enviando" | "enviado" | "erro" | "semChave";
 const mensagens: Record<string, string> = {
   nome: "Informe seu nome.",
   empresa: "O nome da empresa está longo demais.",
@@ -14,11 +14,15 @@ const mensagens: Record<string, string> = {
   mensagem: "Conte o que você precisa.",
 };
 
-export function Formulario() {
+/** `inicial` deixa a solução da página já escolhida. */
+export function Formulario({ inicial }: { inicial?: SolucaoId }) {
   const form = useRef<HTMLFormElement>(null);
   const [estado, setEstado] = useState<Estado>("pronto");
   const [erros, setErros] = useState<string[]>([]);
   const [mailto, setMailto] = useState("");
+  // Antes de a página terminar de carregar, o navegador enviaria os dados pelo endereço: o botão espera.
+  const [carregado, setCarregado] = useState(false);
+  useEffect(() => setCarregado(true), []);
 
   // Os botões das soluções já deixam o assunto escolhido.
   useEffect(() => {
@@ -51,7 +55,10 @@ export function Formulario() {
     const nomeSolucao = solucoes.find((s) => s.id === d.solucao)?.nome ?? "";
     const corpo = `Nome: ${d.nome}\nEmpresa: ${d.empresa || "Não informada"}\nTelefone: ${d.telefone}\nE-mail: ${d.email}\nSolução solicitada: ${nomeSolucao}\n\n${d.mensagem}`;
     setMailto(`mailto:${empresa.emailOrcamentos}?subject=${encodeURIComponent(ASSUNTO)}&body=${encodeURIComponent(corpo)}`);
-    if (!chaveFormulario) return setEstado("erro");
+    // Só acontece fora da versão oficial: sem a chave, o build de produção falha.
+    if (!chaveFormulario) return setEstado("semChave");
+    const limite = new AbortController();
+    const relogio = setTimeout(() => limite.abort(), 20_000);
     try {
       // O Web3Forms recebe o pedido direto do navegador e entrega no e-mail dono da chave.
       const r = await fetch("https://api.web3forms.com/submit", {
@@ -69,15 +76,22 @@ export function Formulario() {
           "Solução solicitada": nomeSolucao,
           Mensagem: d.mensagem.trim(),
         }),
-        signal: AbortSignal.timeout(20_000),
+        signal: limite.signal,
       });
       const j = await r.json();
       if (r.ok && j.success === true) {
         form.current?.reset();
         setEstado("enviado");
-      } else setEstado("erro");
+      } else {
+        // Só o código da resposta: nem a chave nem os dados da pessoa vão para o console.
+        console.warn(`Formulário: o Web3Forms recusou o pedido (HTTP ${r.status}).`);
+        setEstado("erro");
+      }
     } catch {
+      console.warn("Formulário: sem resposta válida do Web3Forms (rede, bloqueio ou demora).");
       setEstado("erro");
+    } finally {
+      clearTimeout(relogio);
     }
   }
 
@@ -100,7 +114,7 @@ export function Formulario() {
       <div>{rotulo("email", "E-mail")}<input {...props("email")} type="email" autoComplete="email" maxLength={160} required />{erro("email")}</div>
       <div className="sm:col-span-2">
         {rotulo("solucao", "Tipo de solução")}
-        <select {...props("solucao")} defaultValue="" required>
+        <select {...props("solucao")} defaultValue={inicial ?? ""} required>
           <option value="" disabled>Escolha uma opção</option>
           {solucoes.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
         </select>
@@ -109,15 +123,15 @@ export function Formulario() {
       <div className="sm:col-span-2">{rotulo("mensagem", "Mensagem")}<textarea {...props("mensagem")} rows={3} maxLength={3000} required />{erro("mensagem")}</div>
       <div hidden><label>Não preencha<input name="site" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="sm:col-span-2">
-        <button type="submit" className="botao w-full sm:w-auto" disabled={estado === "enviando"}>
+        <button type="submit" className="botao w-full sm:w-auto" disabled={!carregado || estado === "enviando"}>
           {estado === "enviando" ? "Enviando" : "Solicitar orçamento"}
         </button>
         <p className="mt-4 max-w-[52ch] text-sm text-ardosia">Privacidade: usamos os dados deste formulário só para responder ao seu pedido de orçamento.</p>
         <div role="status" className="mt-5 font-medium empty:hidden">
           {estado === "enviado" && "Pedido enviado. A Betel responde pelo telefone ou e-mail informado."}
-          {estado === "erro" && (
+          {(estado === "erro" || estado === "semChave") && (
             <p>
-              Não foi possível enviar agora.{" "}
+              {estado === "erro" ? "Não foi possível enviar agora." : "Versão de teste: o envio automático está desligado porque falta a chave do formulário."}{" "}
               <a className="underline decoration-solar decoration-2 underline-offset-4" href={mailto}>Enviar este pedido pelo seu e-mail</a>
             </p>
           )}
